@@ -2,6 +2,10 @@
 # Классические поисковики: полный доступ
 User-agent: *
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 # но эти файлы лежат в публикуемой ветке — индексировать их незачем.
 # Disallow продублирован в КАЖДОЙ группе ниже: по RFC 9309 группы независимы,
 # и AI-краулер с «Allow: /» не наследует правила из группы «*».
@@ -10,42 +14,82 @@ Disallow: /package.json
 # --- AI-краулеры: разрешены явно, чтобы сайт могли цитировать LLM ---
 User-agent: GPTBot
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: CCBot
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 User-agent: YandexAdditional
 Allow: /
+Disallow: /build.mjs
+Disallow: /netlify.toml
+Disallow: /functions/
+Disallow: /*.md
 Disallow: /package.json
 
 Sitemap: https://indagor.ru/sitemap.xml
