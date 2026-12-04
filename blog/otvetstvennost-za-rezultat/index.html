@@ -232,6 +232,11 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#9c998f;f
 .article a{color:var(--gold2);border-bottom:1px solid rgba(214,173,99,.35)}
 .article a:hover{border-color:var(--gold);color:#fff}
 .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#85837c;margin:0 0 34px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+/* Дата публикации: заметная, но в палитре сайта */
+.meta{font-size:12px;letter-spacing:.1em;color:#b9b6ac}
+.meta .pub{color:#d6ad63;font-weight:600;letter-spacing:.08em}
+.meta time{color:#f4f1e9;font-weight:500}
+@media(max-width:600px){.meta{font-size:11px;gap:10px}}
 .callout{border-left:2px solid var(--gold);background:rgba(214,173,99,.05);padding:20px 24px;margin:26px 0;font-size:15px;line-height:1.7;color:#cfcdc5}
 .callout b{color:var(--gold2);font-weight:600}
 .useful{margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.09)}
@@ -365,7 +370,7 @@ p,li{font-size:var(--fs-body);line-height:1.75}
   <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Статьи</a><span>/</span><span>Ответственность</span></nav>
   <div class="eyebrow eyebrow-top">Ответственность</div>
   <h1 class="article-title">Инструмент есть у всех. Ответственность — ни у кого</h1>
-  <div class="meta"><span>Опубликовано: <time datetime="2026-12-04">4 декабря 2026</time></span><span>7 минут чтения</span><span>INDAGOR</span></div>
+  <div class="meta"><span><strong class="pub">Опубликовано:</strong> <time datetime="2026-12-04">4 декабря 2026</time></span><span>7 минут чтения</span><span>INDAGOR</span></div>
 
   <figure class="poster"><div class="container">
    <div class="floating-image">
