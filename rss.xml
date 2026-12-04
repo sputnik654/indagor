@@ -5,8 +5,15 @@
   <link>https://indagor.ru/blog/</link>
   <description>Статьи INDAGOR о веб-разработке, AI-автоматизации, CRM и цифровых экосистемах коммерческой недвижимости.</description>
   <language>ru-RU</language>
-  <lastBuildDate>Tue, 24 Nov 2026 10:00:00 +0300</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 10:00:00 +0300</lastBuildDate>
   <atom:link href="https://indagor.ru/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+   <title>Инструмент есть у всех. Ответственность — ни у кого</title>
+   <link>https://indagor.ru/blog/otvetstvennost-za-rezultat/</link>
+   <guid isPermaLink="true">https://indagor.ru/blog/otvetstvennost-za-rezultat/</guid>
+   <description>Почему в цифровые услуги пришли все, а отвечать за результат некому: три вещи, которых не видно на первом созвоне, и семь вопросов подрядчику.</description>
+   <pubDate>Fri, 04 Dec 2026 10:00:00 +0300</pubDate>
+  </item>
   <item>
    <title>Десятки сервисов не спасают бизнес. Его спасает одна система</title>
    <link>https://indagor.ru/blog/edinnaya-platforma-vmesto-servisov/</link>
