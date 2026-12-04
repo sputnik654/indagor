@@ -101,13 +101,15 @@ jobs:
                     echo "FAIL $host/$old: код $code, Location '$loc' (ожидался 301 на $want)"; fail=1
                   fi ;;
                 github)
-                  # редиректа нет; проверяем, что страница жива и canonical смотрит на clean URL
-                  canon=$(curl -sS -m 25 "https://$host/$old" \
-                          | grep -o 'rel="canonical" href="[^"]*"' | head -1 | sed 's/.*href="//; s/"$//')
-                  if [ "$code" = "200" ] && [ "$canon" = "https://$host$want" ]; then
-                    echo "OK   $host/$old -> 200, canonical https://$host$want"
+                  # GitHub Pages не умеет 301: допустим 200 + canonical на clean URL + noindex,
+                  # либо стаб с переходом. Проверяем все три признака.
+                  body=$(curl -sS -m 25 "https://$host/$old")
+                  canon=$(printf '%s' "$body" | grep -o 'rel="canonical" href="[^"]*"' | head -1 | sed 's/.*href="//; s/"$//')
+                  robots=$(printf '%s' "$body" | grep -o 'name="robots" content="[^"]*"' | head -1 | sed 's/.*content="//; s/"$//')
+                  if [ "$code" = "200" ] && [ "$canon" = "https://$host$want" ] && printf '%s' "$robots" | grep -qi noindex; then
+                    echo "OK   $host/$old -> 200, canonical https://$host$want, noindex"
                   else
-                    echo "FAIL $host/$old: код $code, canonical '$canon' (ожидался 200 + https://$host$want)"; fail=1
+                    echo "FAIL $host/$old: код $code, canonical '$canon', robots '$robots' (ожидался 200 + canonical + noindex)"; fail=1
                   fi ;;
                 *)
                   echo "FAIL $host: не удалось определить, кто отдаёт домен ($e)"; fail=1 ;;
