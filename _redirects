@@ -3,6 +3,7 @@
 # Все правила — 301, постоянные.
 
 # Clean URLs с 25.11.2026: старые .html-адреса ведут на каталоги
+/podarok/              /gift/             301
 /offer.html            /offer/            301
 /privacy.html          /privacy/          301
 
