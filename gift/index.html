@@ -136,6 +136,14 @@
         },
         {
           "@type": "Question",
+          "name": "Кто покупает домен и хостинг?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Заказчик — на себя и на свой аккаунт. Где купить и как выдать нам доступ — в разделе «Рекомендации»."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Откроется ли на iPhone?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -237,6 +245,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,40px);line-
 .card .num{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.12em}
 .card h3{font-family:var(--serif);font-weight:400;font-size:20px;margin:16px 0 10px}
 .card p{color:var(--muted);font-size:var(--fs-body);margin:0;line-height:1.7}
+.card a{color:var(--gold2);border-bottom:1px solid rgba(214,173,99,.45)}
+.rec-note{margin:20px 0 0;color:#9c998f;font-size:13.5px;line-height:1.65;max-width:760px}
+.rec-grid{grid-template-columns:repeat(2,1fr)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .step{border-top:1px solid var(--line);padding-top:20px}
 .step b{font-family:var(--serif);font-size:24px;color:var(--gold);font-weight:400}
@@ -533,8 +544,20 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <div class="grid">
    <div class="card"><b class="num">01</b><h3>Открыть</h3><p>Распакуйте архив на компьютере или Android и откройте HTML в браузере. Интернет не нужен.</p></div>
    <div class="card"><b class="num">02</b><h3>Вручить</h3><p>Распечатайте карточку дома или в копицентре. Короткий текст можно отправить в чат, речь — прочитать вслух.</p></div>
-   <div class="card"><b class="num">03</b><h3>Поделиться ссылкой</h3><p>Деплой — размещение сайта на вашем домене и хостинге. Домен и хостинг вы оплачиваете отдельно. Стоимость опции указана в таблице пакетов.</p></div>
+   <div class="card"><b class="num">03</b><h3>Поделиться ссылкой</h3><p>Деплой — размещение сайта на вашем домене и хостинге. Домен и хостинг вы оплачиваете отдельно. Стоимость опции указана в таблице пакетов. <a href="#recommendations">Где купить домен и хостинг</a>.</p></div>
   </div>
+ </div></section>
+<section id="recommendations"><div class="container">
+  <div class="eyebrow">Рекомендации</div>
+  <h2>Где купить домен и хостинг</h2>
+  <p class="intro">Домен и хостинг заказчик оформляет на себя и оплачивает сам. Ниже — где это сделать и что прислать нам после покупки, чтобы мы разместили сайт (опция «Деплой»).</p>
+  <div class="grid rec-grid">
+   <div class="card"><b class="num">01</b><h3>Всё в одном кабинете</h3><p>Самый простой путь — купить домен и хостинг у одного провайдера: <a href="https://www.reg.ru/" target="_blank" rel="noopener noreferrer nofollow">REG.RU</a>, <a href="https://timeweb.com/" target="_blank" rel="noopener noreferrer nofollow">Timeweb</a> или <a href="https://beget.com/" target="_blank" rel="noopener noreferrer nofollow">Beget</a>. Одна оплата, один личный кабинет. Домен .ru — от 169 ₽ в год, виртуальный хостинг — от 420–510 ₽ в месяц.</p></div>
+   <div class="card"><b class="num">02</b><h3>Домен и хостинг раздельно</h3><p>Домен — в REG.RU или <a href="https://nic.ru/" target="_blank" rel="noopener noreferrer nofollow">РУ-ЦЕНТР</a> (nic.ru), хостинг — в Beget или Timeweb. В кабинете регистратора укажите NS-серверы хостинга (их присылает хостер) — или дайте нам доступ к DNS, и настроим сами.</p></div>
+   <div class="card"><b class="num">03</b><h3>Бесплатный хостинг</h3><p>Статический сайт можно разместить бесплатно: <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare Pages</a> или <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer nofollow">GitHub Pages</a>. Нужен аккаунт сервиса и домен, направленный на него. Доступ даёте нам — заливаем сайт и включаем HTTPS.</p></div>
+   <div class="card"><b class="num">04</b><h3>Что прислать нам</h3><p>После покупки — одним сообщением в Telegram: адрес сайта (домен); доступ к хостингу — SFTP/FTP (сервер, логин, пароль, порт) или вход в панель управления; доступ к DNS у регистратора либо сами NS-серверы. После размещения пароль можно сменить.</p></div>
+  </div>
+  <p class="rec-note">Цены — ориентир на декабрь 2026 года, не оферта. Актуальные тарифы смотрите на сайтах провайдеров.</p>
  </div></section>
 <section><div class="container">
   <div class="eyebrow">Этапы</div>
@@ -565,6 +588,7 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <p class="intro">О файлах, правках и личных материалах.</p>
   <div class="faq-list">
    <details class="faq-item"><summary>Это сайт в интернете или файл?</summary><p>По умолчанию вы получаете файл. Для доступа по ссылке можно заказать деплой на вашем хостинге.</p></details>
+  <details class="faq-item"><summary>Кто покупает домен и хостинг?</summary><p>Заказчик — на себя и на свой аккаунт. Где купить и как выдать нам доступ — в разделе <a href="#recommendations">Рекомендации</a>.</p></details>
    <details class="faq-item"><summary>Откроется ли на iPhone?</summary><p>На iPhone локальный HTML из приложения «Файлы» может открыться в режиме предпросмотра без интерактивных элементов. Для iPhone делаем деплой и даём ссылку для Safari.</p></details>
    <details class="faq-item"><summary>Сколько ждать?</summary><p>«Открытка» занимает 3–5 дней, «История» — 7–10 дней, «Летопись» — 1–2 недели. Для пакетов с фильмом срок согласуем в смете.</p></details>
    <details class="faq-item"><summary>Сколько правок входит?</summary><p>Два круга на концепцию и два на макет. Дальше правки платные. Новая глава после утверждения — отдельный заказ.</p></details>
