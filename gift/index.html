@@ -380,23 +380,37 @@ main .btn{transition:transform .2s,box-shadow .2s,filter .2s}
 main .btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(214,173,99,.24)}
 .hero:before{display:none}
 .gift-layout{overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:40px}
-.gift-card{
- position:relative;isolation:isolate;justify-self:center;width:min(100%,320px);aspect-ratio:148/105;
- display:grid;place-items:center;grid-template-rows:auto 1fr auto;
- padding:28px 20px;text-align:center;border:1px solid #a68a56;
- background:linear-gradient(125deg,#2c2820,#171612 46%,#101110 75%,#211e18);
- box-shadow:0 14px 28px #0008,0 0 32px #d6ad6312,inset 0 0 0 5px #12120f;
-}
-.gift-card:before{content:"";position:absolute;inset:7px;border:1px solid #d6ad6366;pointer-events:none}
+.gift-floating{position:relative;isolation:isolate;justify-self:center;width:min(100%,320px)}
+.gift-floating:before{content:"";position:absolute;inset:-10%;z-index:-1;pointer-events:none;border-radius:30px;background:radial-gradient(closest-side,#d6ad63c9,#d6ad6333 55%,transparent 78%);filter:blur(32px);opacity:.55;transition:opacity .45s ease}
+.gift-floating:hover:before{opacity:.9}
+.gift-flip{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1400px;transition:transform .4s ease}
+.gift-flip:hover{transform:translateY(-8px) scale(1.015)}
+.gift-flip:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:6px}
+.gift-flip-inner{position:relative;display:block;width:100%;aspect-ratio:148/105;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.35,.05,.25,1)}
+.gift-flip[aria-pressed="true"] .gift-flip-inner{transform:rotateY(180deg)}
+.gift-face{position:absolute;inset:0;display:grid;place-items:center;grid-template-rows:auto 1fr auto;padding:28px 20px;border:1px solid #a68a56;background:radial-gradient(circle at 50% 16%,rgba(214,173,99,.2),transparent 60%),linear-gradient(125deg,#2c2820,#171612 46%,#101110 75%,#211e18);box-shadow:0 14px 28px #0008,0 0 32px #d6ad6312,inset 0 0 0 5px #12120f;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gift-face:before{content:"";position:absolute;inset:7px;border:1px solid #d6ad6366;pointer-events:none}
+.gift-mid{display:block}
+.gift-back{transform:rotateY(180deg);grid-template-rows:1fr auto auto;row-gap:4px}
+.gift-qr{display:block;width:min(46%,132px);height:auto;border-radius:8px}
+.gift-back-title{font:400 23px/1.2 var(--serif);color:var(--gold2)}
+.gift-back-note{font-size:13px;line-height:1.35;color:#b9ae97}
 .gift-label{font-size:11px;letter-spacing:.16em;color:var(--gold2)}
 .gift-name{font:400 36px/1.2 var(--serif);margin:16px 0 8px}
 .gift-note{display:block;max-width:21ch;margin:0 auto 18px;font:italic 16px/1.45 var(--serif);color:#e2d6be}
 .gift-mark{display:flex;align-items:center;gap:14px;width:62%;font:16px/1 var(--serif);color:var(--gold2)}
 .gift-mark:before,.gift-mark:after{content:"";flex:1;height:1px;background:#d6ad6377}
+@media(prefers-reduced-motion:no-preference){
+ .gift-floating{animation:giftFloat 7s ease-in-out infinite}
+ @keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+}
 @media(min-width:900px){
  .gift-layout{grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);gap:min(4vw,56px)}
  .hero:before{display:block;right:0;top:0;width:52%;height:100%;background:radial-gradient(ellipse,#d6ad6326,transparent 68%)}
- .gift-card{width:100%;padding:10% 6%;box-shadow:0 22px 40px #0009,0 0 70px #d6ad631c,inset 0 0 0 5px #12120f}
+ .gift-floating{width:100%}
+ .gift-face{padding:10% 6%}
+ .gift-back-title{font-size:26px}
+ .gift-qr{width:min(44%,144px)}
  .gift-name{font-size:clamp(40px,4vw,50px)}
  .gift-note{font-size:19px}
 }
@@ -445,11 +459,21 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <p class="lead">Что подарить человеку, у которого всё есть? Его собственную историю в одном файле, который открывается без интернета. Для каждой истории пишем сценарий, вручную отбираем кадры и создаём дизайн и анимацию с нуля.</p>
   <div class="actions"><a class="btn" href="https://t.me/INDAGOR_CEO" target="_blank" rel="noopener noreferrer">Обсудить подарок в Telegram ↗</a><a class="link" href="#packages">Посмотреть пакеты</a></div>
   </div>
-  <div class="gift-card" aria-hidden="true">
-   <span class="gift-label">ПЕРСОНАЛЬНЫЙ ПОДАРОК</span>
-   <div><div class="gift-name">Для Марины</div>
-    <span class="gift-note">История, которую хочется пересматривать</span></div>
-   <span class="gift-mark">I</span>
+  <div class="gift-floating">
+   <button type="button" class="gift-flip" id="giftFlip" aria-pressed="false" aria-label="Карточка-образец подарка «Для Марины». Нажмите, чтобы перевернуть её и увидеть QR-код.">
+    <span class="gift-flip-inner">
+     <span class="gift-face gift-front" aria-hidden="true">
+      <span class="gift-label">ПЕРСОНАЛЬНЫЙ ПОДАРОК</span>
+      <span class="gift-mid"><span class="gift-name">Для Марины</span><span class="gift-note">История, которую хочется пересматривать</span></span>
+      <span class="gift-mark">I</span>
+     </span>
+     <span class="gift-face gift-back" aria-hidden="true">
+      <img class="gift-qr" src="/assets/qr-gift.svg" width="132" height="132" alt="" loading="lazy" decoding="async">
+      <span class="gift-back-title">Сделано в INDAGOR</span>
+      <span class="gift-back-note">Наведите камеру — откроется сайт-подарок</span>
+     </span>
+    </span>
+   </button>
   </div>
   </div>
  </div></section>
@@ -719,6 +743,15 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
    if(drop&&drop.classList.contains('open')){setDrop(false);if(dropBtn){dropBtn.focus();}}
    else if(nav.classList.contains('open')){setMenu(false);menuBtn.focus();}
   }
+ });
+})();
+</script>
+<script>
+(function(){
+ var f=document.getElementById('giftFlip');
+ if(!f){return;}
+ f.addEventListener('click',function(){
+  f.setAttribute('aria-pressed', f.getAttribute('aria-pressed')==='true' ? 'false' : 'true');
  });
 })();
 </script>
