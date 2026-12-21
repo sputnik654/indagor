@@ -405,6 +405,19 @@ main .btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(214,173,99
 .package-chronicle td:first-child{box-shadow:inset 2px 0 var(--gold)}
 .gift-divider{display:block;position:relative;width:min(70%,440px);height:16px;margin:-8px auto;color:var(--gold)}
 section:has(+ .gift-divider){border-bottom-color:transparent}
+.gift-story{padding:0;overflow:hidden}
+.gift-story .gift-frame{margin:0}
+.gift-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0c0c}
+.gift-story .gift-frame img{border-bottom:1px solid rgba(214,173,99,.22)}
+.gift-story-body{padding:22px 24px 26px}
+.gift-story-body .num{display:block}
+.gift-story h3{margin:10px 0 8px}
+.gift-laptop{margin:0 0 36px;max-width:960px}
+.gift-laptop img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(214,173,99,.16)}
+.gift-laptop figcaption{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.55}
+@media(min-width:900px){
+ .gift-laptop img{border-radius:16px}
+}
 @media(prefers-reduced-motion:no-preference){
  .reveal.is-visible{transition:opacity .55s ease,transform .55s ease}
  .reveal:not(.is-visible):not(:focus-within):not(:target){opacity:0;transform:translateY(14px)}
@@ -455,13 +468,13 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <h2>Чью историю расскажем?</h2>
   <p class="intro">Для начала хватит одного воспоминания. Вокруг него выстроим сюжет.</p>
   <div class="grid">
-   <div class="card"><b class="num">01</b><h3>Любимому человеку</h3><p>Первое сообщение, первое свидание и то, что вы по-прежнему делаете вдвоём.</p></div>
-   <div class="card"><b class="num">02</b><h3>Семейная летопись</h3><p>От старых снимков из семейного альбома до голосов младшего поколения.</p></div>
-   <div class="card"><b class="num">03</b><h3>Сайт-портрет</h3><p>Один человек глазами друзей, родных и коллег.</p></div>
-   <div class="card"><b class="num">04</b><h3>История дружбы</h3><p>Карта общих поездок в фотографиях и репликах из переписки.</p></div>
-   <div class="card"><b class="num">05</b><h3>Свадьба</h3><p>Две версии знакомства и одна общая история.</p></div>
-   <div class="card"><b class="num">06</b><h3>Новорождённому</h3><p>Письмо в будущее о том, как его ждали и встречали.</p></div>
-   <div class="card"><b class="num">07</b><h3>Руководителю или партнёру</h3><p>Подарок от коллектива с воспоминаниями о первых проектах и важных решениях.</p></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-lyubimomu-720.webp" srcset="/assets/gift-lyubimomu-480.webp 480w, /assets/gift-lyubimomu-720.webp 720w, /assets/gift-lyubimomu.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Пара на террасе у моря смотрит на планшет: на экране — их поцелуй под дождём на итальянской площади" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">01</b><h3>Любимому человеку</h3><p>Первое сообщение, первое свидание и то, что вы по-прежнему делаете вдвоём.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-semejnaya-letopis-720.webp" srcset="/assets/gift-semejnaya-letopis-480.webp 480w, /assets/gift-semejnaya-letopis-720.webp 720w, /assets/gift-semejnaya-letopis.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Бабушка, сын и внучка за столом у ноутбука: на экране — бабушка в детстве с воздушным змеем" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">02</b><h3>Семейная летопись</h3><p>От старых снимков из семейного альбома до голосов младшего поколения.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-sait-portret-720.webp" srcset="/assets/gift-sait-portret-480.webp 480w, /assets/gift-sait-portret-720.webp 720w, /assets/gift-sait-portret.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Мужчина в кинозале смотрит на экран, где он сам в 22 года на яхте" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">03</b><h3>Сайт-портрет</h3><p>Один человек глазами друзей, родных и коллег.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-druzhba-720.webp" srcset="/assets/gift-druzhba-480.webp 480w, /assets/gift-druzhba-720.webp 720w, /assets/gift-druzhba.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Четверо друзей смеются в баре над планшетом: на экране — они молодые с застрявшим микроавтобусом в горах" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">04</b><h3>История дружбы</h3><p>Карта общих поездок в фотографиях и репликах из переписки.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-svadba-720.webp" srcset="/assets/gift-svadba-480.webp 480w, /assets/gift-svadba-720.webp 720w, /assets/gift-svadba.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Молодожёны под серебряным конфетти: на экране — предложение руки на заснеженном перевале" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">05</b><h3>Свадьба</h3><p>Две версии знакомства и одна общая история.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-novorozhdennyj-720.webp" srcset="/assets/gift-novorozhdennyj-480.webp 480w, /assets/gift-novorozhdennyj-720.webp 720w, /assets/gift-novorozhdennyj.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Родители в светлой спальне смотрят на планшет: на экране — семейный альбом с малышом" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">06</b><h3>Новорождённому</h3><p>Письмо в будущее о том, как его ждали и встречали.</p></div></div>
+   <div class="card gift-story"><figure class="gift-frame"><img src="/assets/gift-rukovoditelyu-720.webp" srcset="/assets/gift-rukovoditelyu-480.webp 480w, /assets/gift-rukovoditelyu-720.webp 720w, /assets/gift-rukovoditelyu.webp 1600w" sizes="(min-width:901px) 350px, (min-width:641px) 48vw, 92vw" width="1600" height="900" alt="Руководительница под аплодисменты гостей: на экране — она молодая у станка с первыми коллегами" loading="lazy" decoding="async"></figure><div class="gift-story-body"><b class="num">07</b><h3>Руководителю или партнёру</h3><p>Подарок от коллектива с воспоминаниями о первых проектах и важных решениях.</p></div></div>
    <div class="card"><b class="num">08</b><h3>Свой сюжет</h3><p>Расскажите, что хочется сохранить. Предложим форму и ритм рассказа.</p></div>
   </div>
  </div></section>
@@ -488,6 +501,7 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <div class="eyebrow">Передача</div>
   <h2>Что входит в файл</h2>
   <p class="intro">В каждом пакете — самодостаточный HTML-сайт в ZIP-архиве, инструкция README, карточка A6 в PDF и PNG, короткое поздравление, речь для вручения и акт.</p>
+  <figure class="gift-laptop"><img src="/assets/gift-laptop-720.webp" srcset="/assets/gift-laptop-480.webp 480w, /assets/gift-laptop-720.webp 720w, /assets/gift-laptop.webp 1600w" sizes="(min-width:1000px) 960px, 92vw" width="1671" height="941" alt="Ноутбук на тёмном фоне: на экране открыт сайт-подарок — новогодний кадр с семьёй и Дедом Морозом в бревенчатом доме, за окном с бархатными занавесками — олени в санях" loading="lazy" decoding="async"><figcaption>Так сайт-подарок выглядит на экране: открывается без интернета и листается как история.</figcaption></figure>
   <div class="grid">
    <div class="card"><b class="num">01</b><h3>Открыть</h3><p>Распакуйте архив на компьютере или Android и откройте HTML в браузере. Интернет не нужен.</p></div>
    <div class="card"><b class="num">02</b><h3>Вручить</h3><p>Распечатайте карточку дома или в копицентре. Короткий текст можно отправить в чат, речь — прочитать вслух.</p></div>
