@@ -67,6 +67,14 @@
    "inLanguage": "ru-RU",
    "publisher": {
     "@id": "https://indagor.ru/#organization"
+   },
+   "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+     "@type": "EntryPoint",
+     "urlTemplate": "https://indagor.ru/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
    }
   },
   {
@@ -277,6 +285,15 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 .kino-head h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.1}
 .kino video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .kino .hint{margin-top:14px;font-size:13px;letter-spacing:.08em;color:#b9b5a9}
+.script-details{margin-top:20px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+.script-details summary{cursor:pointer;color:var(--gold2);font-size:12px;letter-spacing:.18em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.script-details summary::-webkit-details-marker{display:none}
+.script-details summary:after{content:"+";font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1;color:var(--gold)}
+.script-details[open] summary:after{content:"–"}
+.script-text{margin-top:16px;columns:2;column-gap:44px}
+.script-text p{margin:0 0 10px;color:rgba(244,241,233,.8);font-size:14.5px;line-height:1.6;break-inside:avoid}
+.script-text .who{display:inline-block;color:var(--gold);font-size:11px;letter-spacing:.14em;margin-right:6px}
+@media (max-width:760px){.script-text{columns:1}}
 .faq{padding:0 0 120px}
 .faq-head{margin-bottom:26px}
 .faq-head h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.1}
@@ -390,7 +407,7 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 
 <main>
   <section class="hero" aria-label="«Восемь дней» — пример фильма">
-    <img class="hero-img" src="/assets/gift-istoriya-hero.webp" srcset="/assets/gift-istoriya-hero-480.webp 480w, /assets/gift-istoriya-hero-720.webp 720w, /assets/gift-istoriya-hero.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+    <img class="hero-img" src="/assets/gift-istoriya-hero.webp" srcset="/assets/gift-istoriya-hero-480.webp 480w, /assets/gift-istoriya-hero-720.webp 720w, /assets/gift-istoriya-hero.webp 1600w" sizes="100vw" width="1600" height="900" alt="Кадр из фильма «Восемь дней»: она и он за столом при тёплом свете лампы" fetchpriority="high" decoding="async">
     <div class="hero-shade"></div>
     <div class="wrap hero-in">
       <p class="kicker">Демо-пример · пакет «История. Кино»</p>
@@ -403,7 +420,7 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
   <section class="letter" id="letter">
     <div class="wrap narrow rv">
       <div class="eyebrow">Как это сделано</div>
-      <p class="lead">Восемь дней из жизни одной семьи.</p>
+      <p class="lead">Восемь дней из жизни одной семьи — пример фильма студии INDAGOR.</p>
       <p>Она приехала в Москву с одним чемоданом и решила, что будет первой. Он появился двадцать лет спустя — в электричке, с книгой в кармане. А потом она восемь дней ждала звонка и ставила будильник на шесть.</p>
       <p>Мы не пересказываем биографию. Мы выбираем несколько точных сцен, пишем живые диалоги и даём голос тому, кто видел всё вблизи, — и история начинает звучать как кино.</p>
       <p>Тринадцать сцен, тридцать девять реплик, голоса героев, музыка и титры. Такой фильм можно собрать по вашей истории — так же, как этот.</p>
@@ -422,6 +439,50 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
         <p>Ваш браузер не показывает видео. <a href="/assets/gift-istoriya.mp4" style="color:var(--gold)">Открыть фильм</a>.</p>
       </video>
       <p class="hint">1 минута 40 секунд · 1920×1080 · живые диалоги, музыка и титры</p>
+      <details class="script-details">
+        <summary>Текст фильма: реплики и закадровый голос</summary>
+        <div class="script-text">
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> Мне всегда казалось, что мама не умеет ждать.</p>
+          <p><span class="who">СОСЕДКА</span> Кать, вставай, опоздаешь!</p>
+          <p><span class="who">КАТЯ</span> Я не опаздываю. Я всегда прихожу первая.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> В девятнадцать она приехала в Москву с одним чемоданом.</p>
+          <p><span class="who">МАСТЕР</span> Морозова! Ты опять первая?</p>
+          <p><span class="who">КАТЯ</span> А кто же ещё.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> А потом мама соврала первый раз в жизни.</p>
+          <p><span class="who">ХОЗЯЙКА</span> Катя! Ты там?</p>
+          <p><span class="who">КАТЯ</span> Я — Катя. Дочь профессора.</p>
+          <p><span class="who">КАТЯ</span> Сашенька... Ну что же ты, а?</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> А потом появилась я.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> В тридцать девять она была директором химкомбината.</p>
+          <p><span class="who">СЕКРЕТАРЬ</span> Екатерина Александровна, совещание через десять минут.</p>
+          <p><span class="who">КАТЯ</span> Начинайте без меня. Я задержусь.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> А потом появился он. И мама снова стала просто Катей.</p>
+          <p><span class="who">ГОША</span> Так и поедем?</p>
+          <p><span class="who">КАТЯ</span> Поехали.</p>
+          <p><span class="who">ГОША</span> Ты — директор?</p>
+          <p><span class="who">КАТЯ</span> Я — Катя.</p>
+          <p><span class="who">ГОША</span> Нет. Ты — директор.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> Я думала, она позвонит. Она не позвонила.</p>
+          <p><span class="who">КАТЯ</span> Нет. Не сегодня.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> На третий день она читала его книгу.</p>
+          <p><span class="who">КАТЯ</span> И что ты там нашёл, Гоша?</p>
+          <p><span class="who">АЛЕКСАНДРА</span> Мам, ты же ждёшь?</p>
+          <p><span class="who">КАТЯ</span> Нет. Я работаю.</p>
+          <p><span class="who">АЛЕКСАНДРА</span> Ты же ждёшь.</p>
+          <p><span class="who">КАТЯ</span> Работаю.</p>
+          <p><span class="who">АЛЕКСАНДРА ЗА КАДРОМ</span> На седьмой день она поехала в ту электричку. И поставила будильник на шесть.</p>
+          <p><span class="who">КАТЯ</span> Шесть. Значит, шесть.</p>
+          <p><span class="who">АЛЕКСАНДРА</span> Вы пришли.</p>
+          <p><span class="who">ГОША</span> Здравствуй, Саша. Мама дома?</p>
+          <p><span class="who">АЛЕКСАНДРА</span> Она вас ждала.</p>
+          <p><span class="who">ГОША</span> Восемь дней.</p>
+          <p><span class="who">КАТЯ</span> Я считала.</p>
+          <p><span class="who">ГОША</span> Я тоже. Каждый день.</p>
+          <p><span class="who">КАТЯ</span> Как долго я тебя искала?</p>
+          <p><span class="who">ГОША</span> Восемь дней.</p>
+          <p><span class="who">КАТЯ</span> Нет. Всю жизнь.</p>
+        </div>
+      </details>
     </div>
   </section>
 
