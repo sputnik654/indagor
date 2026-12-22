@@ -175,15 +175,14 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 .hero-show svg{flex:0 0 auto}
 .show{position:fixed;inset:0;z-index:9500;background:#050606;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .show.on{opacity:1;pointer-events:auto}
-.sh-track{display:flex;height:100%;width:100%;transition:transform .85s cubic-bezier(.65,.05,.2,1);will-change:transform}
-.sh-slide{position:relative;flex:0 0 100%;width:100%;height:100%;margin:0;overflow:hidden}
-.sh-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;user-select:none;-webkit-user-drag:none}
-.sh-slide.is-active img{animation:shzoom 7s linear forwards}
+.sh-track{position:relative;height:100%;width:100%;overflow:hidden}
+.sh-slide{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden;opacity:0;transition:opacity 1.25s cubic-bezier(.4,0,.2,1);pointer-events:none;will-change:opacity}
+.sh-slide.is-active{opacity:1;pointer-events:auto}
+.sh-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;user-select:none;-webkit-user-drag:none;transform:scale(1.02);will-change:transform}
 .sh-slide:nth-child(2) img{object-position:50% 30%}
 .sh-slide:nth-child(3) img{object-position:50% 34%}
 .sh-slide:nth-child(4) img{object-position:50% 0%}
 .sh-hint{text-shadow:0 1px 10px rgba(0,0,0,.7)}
-@keyframes shzoom{from{transform:scale(1.015)}to{transform:scale(1.09)}}
 .sh-slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,6,.42) 0%,rgba(5,6,6,0) 26%,rgba(5,6,6,.08) 56%,rgba(5,6,6,.84) 100%)}
 .sh-slide figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 28px 14vh}
 .sh-k{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;text-shadow:0 1px 18px rgba(0,0,0,.65)}
@@ -202,7 +201,7 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 .sh-bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
 .sh-hint{position:absolute;right:24px;bottom:22px;z-index:3;font-size:11px;letter-spacing:.08em;color:rgba(244,241,233,.42);white-space:nowrap}
 @media (max-width:760px){.sh-prev,.sh-next,.sh-hint{display:none}.sh-slide figcaption{padding:0 20px 12vh}.sh-count{top:16px;left:16px}}
-@media (prefers-reduced-motion:reduce){.sh-track{transition:none}.sh-slide.is-active img{animation:none}}
+@media (prefers-reduced-motion:reduce){.sh-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -431,11 +430,19 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
   var auto=!reduced;
   function render(i){
     cur=(i+DATA.length)%DATA.length;
-    track.style.transform='translate3d('+(-cur*100)+'%,0,0)';
     nEl.textContent=String(cur+1);
     dots.forEach(function(d,k){d.classList.toggle('on',k===cur);});
-    slides.forEach(function(s,k){s.classList.remove('is-active');});
-    var s=slides[cur]; void s.offsetWidth; s.classList.add('is-active');
+    slides.forEach(function(s2,k){ if(k!==cur) s2.classList.remove('is-active'); });
+    var s=slides[cur];
+    if(!s.classList.contains('is-active')){
+      s.classList.add('is-active');
+      if(!reduced){
+        var im=s.querySelector('img');
+        im.style.transition='none'; im.style.transform='scale(1.02)';
+        void im.offsetWidth;
+        requestAnimationFrame(function(){ im.style.transition='transform 9.5s linear'; im.style.transform='scale(1.09)'; });
+      }
+    }
     startT=Date.now();
   }
   function tick(){
