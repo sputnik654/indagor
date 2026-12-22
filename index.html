@@ -562,10 +562,22 @@ p,li{font-size:var(--fs-body);line-height:1.75}
 .post p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
 .post-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;color:#8e8b83;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .post-meta .post-go{color:var(--gold2)}
+
+/* --- Переходы между страницами: мягкий кросс-фейд (View Transitions API) --- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none!important}}
+/* --- Полоса прогресса чтения: scroll-driven animation, без JS --- */
+.prog{position:fixed;left:0;top:0;width:100%;height:2px;z-index:9999;pointer-events:none;background:linear-gradient(90deg,rgba(214,173,99,.6),#e7c67e);transform:scaleX(0);transform-origin:0 50%;opacity:.9}
+@supports (animation-timeline: scroll()){.prog{animation:progGrow linear both;animation-timeline:scroll(root block)}}
+@keyframes progGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.prog{display:none}}
 </style>
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <!-- Yandex.Metrika counter (noscript) -->
 <!-- End Yandex.Metrika counter -->
 <header>

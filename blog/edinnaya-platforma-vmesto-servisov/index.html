@@ -398,10 +398,22 @@ p,li{font-size:var(--fs-body);line-height:1.75}
 .cta-actions .cta-secondary:hover{transform:translateY(-2px);background:rgba(214,173,99,.15)}
 .cta-note{margin:16px 0 0;font-size:12.5px;color:#8f8c84;line-height:1.6}
 @media(max-width:640px){.byline{font-size:12.5px;gap:7px 10px}.author-bio,.cta-block{padding:20px 18px}.cta-actions a{width:100%}}
+
+/* --- Переходы между страницами: мягкий кросс-фейд (View Transitions API) --- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none!important}}
+/* --- Полоса прогресса чтения: scroll-driven animation, без JS --- */
+.prog{position:fixed;left:0;top:0;width:100%;height:2px;z-index:9999;pointer-events:none;background:linear-gradient(90deg,rgba(214,173,99,.6),#e7c67e);transform:scaleX(0);transform-origin:0 50%;opacity:.9}
+@supports (animation-timeline: scroll()){.prog{animation:progGrow linear both;animation-timeline:scroll(root block)}}
+@keyframes progGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.prog{display:none}}
 </style>
 <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <header><div class="container">
  <a class="brand" href="/" aria-label="INDAGOR — на главную"><img class="brand-img" src="/assets/brand-logo.webp" alt="INDAGOR — студия цифровой разработки" width="44" height="44" decoding="async"><span class="brand-name">INDAGOR</span></a>
  <nav class="nav" id="navLinks" aria-label="Навигация"><a href="/#expertise">Компетенции</a><a href="/#approach">Подход</a><a href="/klondayk/">Клондайк</a><div class="nav-drop" id="navDropServices"><button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true" aria-controls="navServicesSub">Услуги <span class="caret" aria-hidden="true">▾</span></button><div class="nav-sub" id="navServicesSub" role="group" aria-label="Услуги"><a href="/services/web-development/">Веб-разработка</a><a href="/services/ai-automation/">AI и автоматизация</a><a href="/services/crm-analytics/">CRM и аналитика</a><a href="/gift/">Сайт-подарок</a></div></div><a href="/#contact">Контакт</a></nav>

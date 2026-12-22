@@ -184,9 +184,40 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 .sh-hint{position:absolute;right:24px;bottom:22px;z-index:3;font-size:11px;letter-spacing:.08em;color:rgba(244,241,233,.42);white-space:nowrap}
 @media (max-width:760px){.sh-prev,.sh-next,.sh-hint{display:none}.sh-slide figcaption{padding:0 20px 12vh}.sh-count{top:16px;left:16px}}
 @media (prefers-reduced-motion:reduce){.sh-slide{transition:none}}
+
+/* --- Переходы между страницами: мягкий кросс-фейд (View Transitions API) --- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-group(*){animation:none!important}}
+/* --- Полоса прогресса чтения: scroll-driven animation, без JS --- */
+.prog{position:fixed;left:0;top:0;width:100%;height:2px;z-index:9999;pointer-events:none;background:linear-gradient(90deg,rgba(214,173,99,.6),#e7c67e);transform:scaleX(0);transform-origin:0 50%;opacity:.9}
+@supports (animation-timeline: scroll()){.prog{animation:progGrow linear both;animation-timeline:scroll(root block)}}
+@keyframes progGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.prog{display:none}}
+
+/* --- Живой первый экран: зацикленный фрагмент фильма из уже сгенерированного --- */
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity 1.4s ease;pointer-events:none;will-change:opacity}
+.hero-vid.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero-vid{display:none}}
+@media (max-width:760px){.hero-vid{object-position:50% 46%}}
+/* --- View Transitions: миниатюра пакета раскрывается в первый экран примера --- */
+.hero-img{view-transition-name:demo-otkrytka}
+/* --- Scroll-driven: растворение героя, вход видео, подписи кадров --- */
+@keyframes sdOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-28px)}}
+@keyframes sdRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sdGrow{from{opacity:.55;transform:scale(.93)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .hero-in{animation:sdOut linear both;animation-timeline:scroll(root block);animation-range:0 85vh}
+    #kino{animation:sdGrow linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+    .gal figcaption{animation:sdRise linear both;animation-timeline:view();animation-range:entry 20% entry 95%}
+  }
+}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -198,6 +229,7 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 <main>
   <section class="hero" aria-label="Открытка для Ани — пример">
     <img class="hero-img" src="/assets/gift-lyubimomu.webp" srcset="/assets/gift-lyubimomu-480.webp 480w, /assets/gift-lyubimomu-720.webp 720w, /assets/gift-lyubimomu.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+    <video class="hero-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/gift-hero-loop.mp4"></video>
     <div class="hero-shade"></div>
     <div class="wrap hero-in">
       <p class="kicker">Демо-пример · пакет «Открытка»</p>
@@ -476,5 +508,24 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 })();
 </script>
 <script data-goatcounter="https://indagor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var v=document.querySelector('.hero-vid');
+  if(!v) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!v.canPlayType||!v.canPlayType('video/mp4')) return;
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    var src=v.getAttribute('data-src'); if(!src) return;
+    v.addEventListener('playing',function(){ v.classList.add('on'); },{once:true});
+    v.src=src;
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    setTimeout(function(){ if(!v.classList.contains('on')){ try{v.pause();}catch(e){} } },9000);
+  }
+  if(document.readyState==='complete') setTimeout(start,700);
+  else window.addEventListener('load',function(){ setTimeout(start,700); });
+})();
+</script>
 </body>
 </html>
