@@ -455,6 +455,20 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
  html{scroll-behavior:auto}
  main .btn,main .btn:hover{transition:none;transform:none}
 }
+
+/* --- Пакеты: колонка «Цена · Пример» --- */
+.table-wrap td.pkg-pricecell{padding:0}
+.pkg-cta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;text-decoration:none;color:inherit}
+a.pkg-cta{border-radius:2px;transition:background .2s ease}
+a.pkg-cta:hover,a.pkg-cta:focus-visible{background:rgba(214,173,99,.08);outline:none}
+.pkg-money{color:#fff;font-weight:500;white-space:nowrap}
+.pkg-sample{font-size:12px;line-height:1.3;color:var(--gold);border-bottom:1px solid rgba(214,173,99,.45);transition:border-color .2s ease,color .2s ease}
+a.pkg-cta:hover .pkg-sample,a.pkg-cta:focus-visible .pkg-sample{border-bottom-color:var(--gold);color:#f0d9a4}
+.pkg-thumb{display:block;width:100px;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid rgba(214,173,99,.35);background:#111;transition:border-color .2s ease,transform .2s ease}
+a.pkg-cta:hover .pkg-thumb,a.pkg-cta:focus-visible .pkg-thumb{border-color:var(--gold);transform:translateY(-1px)}
+.pkg-thumb--soon{display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:rgba(160,156,146,.38);color:#7f7b71;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,0) 70%)}
+.pkg-cta.is-soon .pkg-sample{color:#7f7b71;border-bottom-color:transparent}
+.pkg-cta.is-soon{cursor:default}
 </style>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -525,16 +539,7 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
   <div class="eyebrow">Форматы</div>
   <h2>Пакеты</h2>
   <p class="intro">Для одного признания подойдёт «Открытка». Для нескольких эпизодов — «История». Для семейного архива — «Летопись». Сроки ориентировочные.</p>
-  <div class="table-wrap"><table><thead><tr><th>Пакет</th><th>Цена</th><th>Состав</th><th>Срок</th><th>Оплата</th></tr></thead><tbody>
-   <tr><td>Открытка</td><td>от 9 900 ₽</td><td>Один экран с именем, личное послание на 200–400 слов, 3–5 фото и лёгкая анимация</td><td>3–5 дней</td><td>100% предоплата</td></tr>
-   <tr><td>Открытка. Кино</td><td>от 19 900 ₽</td><td>Всё из пакета «Открытка» и короткий фильм на 25–35 секунд (ИИ-видео)</td><td>По смете</td><td>100% предоплата</td></tr>
-   <tr><td>История</td><td>от 24 900 ₽</td><td>5–7 экранов с главами, 12–20 фото, цитаты и лента времени</td><td>7–10 дней</td><td>100% предоплата</td></tr>
-   <tr><td>История. Кино</td><td>от 44 900 ₽</td><td>Всё из пакета «История» и короткий фильм на 25–35 секунд (ИИ-видео)</td><td>По смете</td><td>100% предоплата</td></tr>
-   <tr class="package-chronicle"><td>Летопись</td><td>от 59 900 ₽</td><td>8–12 экранов, древо 3–4 поколений, фотоархив по десятилетиям, лента времени, аудио и видео</td><td>1–2 недели</td><td>50% при старте, 50% до передачи финальных файлов</td></tr>
-   <tr><td>Летопись. Кино</td><td>от 119 900 ₽</td><td>Всё из пакета «Летопись» и короткий фильм на 25–35 секунд (ИИ-видео)</td><td>По смете</td><td>50% при старте, 50% до передачи финальных файлов</td></tr>
-   <tr><td>Премьера</td><td>от 250 000 ₽</td><td>Художественный фильм на 5–15 минут и персональный сайт. Состав по смете</td><td>По смете</td><td>По смете</td></tr>
-   <tr><td>Опция «Деплой»</td><td>от 20 000 ₽</td><td>Размещение на домене и хостинге заказчика</td><td colspan="2">По смете</td></tr>
-  </tbody></table></div><p>Цены указаны информационно и не являются публичной офертой. Условия — в разделе <a href="/offer/">Оферта</a>.</p><p><a href="/gift/primer/">Смотреть пример «Открытки» →</a></p><p><a href="/gift/primer-kino/">Смотреть пример «Открытки. Кино» →</a></p><p><a href="/blog/chto-podarit-cheloveku-u-kotorogo-vse-est/">Разбираем, что дарить человеку, у которого всё есть →</a></p>
+  <div class="table-wrap"><table><thead><tr><th>Пакет</th><th>Цена · Пример</th><th>Состав</th><th>Срок</th><th>Оплата</th></tr></thead><tbody><tr><td>Открытка</td><td class="pkg-pricecell"><a class="pkg-cta" href="/gift/primer/" title="Смотреть пример «Открытка»" aria-label="Смотреть пример «Открытка»"><span class="pkg-money">от 9 900 ₽</span><span class="pkg-sample">Смотреть пример</span><img class="pkg-thumb" src="/assets/gift-pkg-thumb-otkrytka.webp" width="192" height="108" alt="Смотреть пример «Открытка»" loading="lazy" decoding="async"></a></td><td>Один экран с именем, личное послание на 200–400 слов, 3–5 фото и лёгкая анимация</td><td>3–5 дней</td><td>100% предоплата</td></tr><tr><td>Открытка. Кино</td><td class="pkg-pricecell"><a class="pkg-cta" href="/gift/primer-kino/" title="Смотреть пример «Открытка. Кино»" aria-label="Смотреть пример «Открытка. Кино»"><span class="pkg-money">от 19 900 ₽</span><span class="pkg-sample">Смотреть пример</span><img class="pkg-thumb" src="/assets/gift-pkg-thumb-kino.webp" width="192" height="108" alt="Смотреть пример «Открытка. Кино»" loading="lazy" decoding="async"></a></td><td>Всё из пакета «Открытка» и короткий фильм на 30 секунд (ИИ-видео)</td><td>По смете</td><td>100% предоплата</td></tr><tr><td>История</td><td class="pkg-pricecell"><div class="pkg-cta is-soon"><span class="pkg-money">от 24 900 ₽</span><span class="pkg-sample">Смотреть пример</span><span class="pkg-thumb pkg-thumb--soon" aria-hidden="true">скоро</span></div></td><td>5–7 экранов с главами, 12–20 фото, цитаты и лента времени</td><td>7–10 дней</td><td>100% предоплата</td></tr><tr><td>История. Кино</td><td class="pkg-pricecell"><div class="pkg-cta is-soon"><span class="pkg-money">от 44 900 ₽</span><span class="pkg-sample">Смотреть пример</span><span class="pkg-thumb pkg-thumb--soon" aria-hidden="true">скоро</span></div></td><td>Всё из пакета «История» и короткий фильм на 40 секунд (ИИ-видео)</td><td>По смете</td><td>100% предоплата</td></tr><tr class="package-chronicle"><td>Летопись</td><td class="pkg-pricecell"><div class="pkg-cta is-soon"><span class="pkg-money">от 59 900 ₽</span><span class="pkg-sample">Смотреть пример</span><span class="pkg-thumb pkg-thumb--soon" aria-hidden="true">скоро</span></div></td><td>8–12 экранов, древо 3–4 поколений, фотоархив по десятилетиям, лента времени, аудио и видео</td><td>1–2 недели</td><td>50% при старте, 50% до передачи финальных файлов</td></tr><tr><td>Летопись. Кино</td><td class="pkg-pricecell"><div class="pkg-cta is-soon"><span class="pkg-money">от 119 900 ₽</span><span class="pkg-sample">Смотреть пример</span><span class="pkg-thumb pkg-thumb--soon" aria-hidden="true">скоро</span></div></td><td>Всё из пакета «Летопись» и короткий фильм на 25–35 секунд (ИИ-видео)</td><td>По смете</td><td>50% при старте, 50% до передачи финальных файлов</td></tr><tr><td>Премьера</td><td class="pkg-pricecell"><div class="pkg-cta is-soon"><span class="pkg-money">от 250 000 ₽</span><span class="pkg-sample">Смотреть пример</span><span class="pkg-thumb pkg-thumb--soon" aria-hidden="true">скоро</span></div></td><td>Художественный фильм на 5–15 минут и персональный сайт. Состав по смете</td><td>По смете</td><td>По смете</td></tr><tr><td>Опция «Деплой»</td><td class="pkg-pricecell"><span class="pkg-money">от 20 000 ₽</span></td><td>Размещение на домене и хостинге заказчика</td><td colspan="2">По смете</td></tr></div><p>Цены указаны информационно и не являются публичной офертой. Условия — в разделе <a href="/offer/">Оферта</a>.</p><p><a href="/blog/chto-podarit-cheloveku-u-kotorogo-vse-est/">Разбираем, что дарить человеку, у которого всё есть →</a></p>
  </div></section>
 <section><div class="container">
   <div class="eyebrow">Передача</div>

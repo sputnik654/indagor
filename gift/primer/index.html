@@ -128,6 +128,25 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
  .gal img{aspect-ratio:4/3}
  .cta{padding:84px 0 90px}
 }
+
+/* --- Лайтбокс галереи --- */
+.gal figure{cursor:zoom-in;outline:none}
+.gal figure:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.lb{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(5,6,6,.97)}
+.lb.on{display:flex}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;padding:0 12px}
+.lb-fig img{max-width:92vw;max-height:78vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.65);opacity:0;transition:opacity .22s ease;user-select:none;-webkit-user-drag:none}
+.lb-fig img.in{opacity:1}
+.lb-fig figcaption{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center}
+.lb-n{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:rgba(244,241,233,.7)}
+.lb-x{position:absolute;top:14px;right:18px;width:46px;height:46px;border:1px solid rgba(214,173,99,.4);background:rgba(10,11,11,.55);color:var(--cream);font-size:18px;line-height:1;cursor:pointer;border-radius:50%}
+.lb-x:hover,.lb-x:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid rgba(214,173,99,.35);background:rgba(10,11,11,.5);color:var(--cream);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
+.lb-prev{left:18px}
+.lb-next{right:18px}
+.lb-prev:hover,.lb-next:hover,.lb-prev:focus-visible,.lb-next:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.lb-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;color:rgba(244,241,233,.42);white-space:nowrap}
+@media (max-width:760px){.lb-prev,.lb-next,.lb-hint{display:none}}
 </style>
 </head>
 <body>
@@ -222,6 +241,92 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 })();
 </script>
 <script defer src="/assets/analytics.js"></script>
+
+<script>
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.gal figure'));
+  if(!figs.length)return;
+  function bigSrc(img){
+    if(img.srcset){
+      var parts=img.srcset.split(',').map(function(s){return s.trim().split(/\s+/)[0];});
+      if(parts.length)return parts[parts.length-1];
+    }
+    return img.currentSrc||img.src;
+  }
+  var items=figs.map(function(f){
+    var im=f.querySelector('img'),cap=f.querySelector('figcaption');
+    return {src:bigSrc(im),alt:im.alt||'',cap:cap?cap.textContent.trim():''};
+  });
+  var lb=document.createElement('div');
+  lb.className='lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Просмотр фотографий');
+  lb.innerHTML='<span class="lb-n" aria-live="polite"></span><button type="button" class="lb-x" aria-label="Закрыть">✕</button>'+
+    '<button type="button" class="lb-prev" aria-label="Предыдущее фото">‹</button><button type="button" class="lb-next" aria-label="Следующее фото">›</button>'+
+    '<figure class="lb-fig"><img alt=""><figcaption></figcaption></figure><span class="lb-hint">колесо · свайп · ← → · Esc — закрыть</span>';
+  document.body.appendChild(lb);
+  var elImg=lb.querySelector('.lb-fig img'),elCap=lb.querySelector('.lb-fig figcaption'),elN=lb.querySelector('.lb-n');
+  var idx=0,open=false,lastSwitch=0,touchX=0,touchY=0,touchT=0;
+  function render(i){
+    idx=(i+items.length)%items.length;
+    var it=items[idx];
+    elImg.classList.remove('in');
+    elImg.onload=function(){elImg.classList.add('in');};
+    elImg.src=it.src; elImg.alt=it.alt;
+    if(elImg.complete)elImg.classList.add('in');
+    elCap.textContent=it.cap; elN.textContent=(idx+1)+' / '+items.length;
+    // предзагрузка соседей
+    [items[(idx+1)%items.length],items[(idx-1+items.length)%items.length]].forEach(function(n){var p=new Image();p.src=n.src;});
+  }
+  function step(d){
+    var now=Date.now();
+    if(now-lastSwitch<450)return;
+    lastSwitch=now; render(idx+d);
+  }
+  function show(i){
+    if(open)return;
+    open=true; render(i);
+    lb.classList.add('on');
+    document.documentElement.style.overflow='hidden';
+    lb.querySelector('.lb-x').focus({preventScroll:true});
+  }
+  function hide(){
+    if(!open)return;
+    open=false; lb.classList.remove('on');
+    document.documentElement.style.overflow='';
+    figs[idx].focus({preventScroll:true});
+  }
+  figs.forEach(function(f,i){
+    f.setAttribute('role','button'); f.setAttribute('tabindex','0');
+    f.setAttribute('aria-label','Открыть фото: '+(items[i].cap||items[i].alt));
+    f.addEventListener('click',function(){show(i);});
+    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);}});
+  });
+  lb.querySelector('.lb-x').addEventListener('click',hide);
+  lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();step(1);});
+  lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();step(-1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)hide();});
+  document.addEventListener('keydown',function(e){
+    if(!open)return;
+    if(e.key==='Escape')hide();
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();step(1);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();step(-1);}
+  });
+  lb.addEventListener('wheel',function(e){
+    if(!open)return;
+    e.preventDefault();
+    var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);
+    var d=(ax>ay?e.deltaX:e.deltaY);
+    if(Math.abs(d)<4)return;
+    step(d>0?1:-1);
+  },{passive:false});
+  lb.addEventListener('touchstart',function(e){var t=e.changedTouches[0];touchX=t.clientX;touchY=t.clientY;touchT=Date.now();},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY;
+    if(Date.now()-touchT>700)return;
+    if(Math.abs(dx)<40&&Math.abs(dy)<40)return;
+    if(Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1); else step(dy<0?1:-1);
+  },{passive:true});
+})();
+</script>
 <script data-goatcounter="https://indagor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
