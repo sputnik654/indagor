@@ -147,6 +147,44 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
 .lb-prev:hover,.lb-next:hover,.lb-prev:focus-visible,.lb-next:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
 .lb-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;color:rgba(244,241,233,.42);white-space:nowrap}
 @media (max-width:760px){.lb-prev,.lb-next,.lb-hint{display:none}}
+
+/* --- Полноэкранное шоу: hero + три кадра --- */
+.hero{cursor:zoom-in}
+.hero-act{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;margin-top:38px}
+.hero-act .scroll{margin-top:0}
+.hero-show{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid rgba(214,173,99,.45);border-radius:999px;background:rgba(8,9,9,.36);color:var(--gold2);font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s ease,background .2s ease}
+.hero-show:hover,.hero-show:focus-visible{border-color:var(--gold);background:rgba(8,9,9,.62);outline:none}
+.hero-show svg{flex:0 0 auto}
+.show{position:fixed;inset:0;z-index:9500;background:#050606;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.show.on{opacity:1;pointer-events:auto}
+.sh-track{display:flex;height:100%;width:100%;transition:transform .85s cubic-bezier(.65,.05,.2,1);will-change:transform}
+.sh-slide{position:relative;flex:0 0 100%;width:100%;height:100%;margin:0;overflow:hidden}
+.sh-slide img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;user-select:none;-webkit-user-drag:none}
+.sh-slide.is-active img{animation:shzoom 7s linear forwards}
+.sh-slide:nth-child(2) img{object-position:50% 30%}
+.sh-slide:nth-child(3) img{object-position:50% 34%}
+.sh-slide:nth-child(4) img{object-position:50% 0%}
+.sh-hint{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+@keyframes shzoom{from{transform:scale(1.015)}to{transform:scale(1.09)}}
+.sh-slide:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,6,.42) 0%,rgba(5,6,6,0) 26%,rgba(5,6,6,.08) 56%,rgba(5,6,6,.84) 100%)}
+.sh-slide figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 28px 14vh}
+.sh-k{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;text-shadow:0 1px 18px rgba(0,0,0,.65)}
+.sh-t{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,76px);line-height:1.02;letter-spacing:-.012em;color:var(--cream);text-shadow:0 2px 40px rgba(0,0,0,.5)}
+.sh-count{position:absolute;top:20px;left:22px;z-index:3;font-size:12px;letter-spacing:.2em;color:rgba(244,241,233,.78);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.sh-x{position:absolute;top:14px;right:18px;z-index:3;width:46px;height:46px;border:1px solid rgba(214,173,99,.4);background:rgba(10,11,11,.5);color:var(--cream);font-size:18px;line-height:1;cursor:pointer;border-radius:50%}
+.sh-x:hover,.sh-x:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.sh-prev,.sh-next{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:54px;height:54px;border:1px solid rgba(214,173,99,.38);background:rgba(10,11,11,.45);color:var(--cream);font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
+.sh-prev{left:18px}
+.sh-next{right:18px}
+.sh-prev:hover,.sh-next:hover,.sh-prev:focus-visible,.sh-next:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.sh-dots{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.sh-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(244,241,233,.38);cursor:pointer;transition:width .3s ease,background .3s ease}
+.sh-dots button.on{width:28px;background:var(--gold)}
+.sh-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;height:2px;background:rgba(214,173,99,.18)}
+.sh-bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+.sh-hint{position:absolute;right:24px;bottom:22px;z-index:3;font-size:11px;letter-spacing:.08em;color:rgba(244,241,233,.42);white-space:nowrap}
+@media (max-width:760px){.sh-prev,.sh-next,.sh-hint{display:none}.sh-slide figcaption{padding:0 20px 12vh}.sh-count{top:16px;left:16px}}
+@media (prefers-reduced-motion:reduce){.sh-track{transition:none}.sh-slide.is-active img{animation:none}}
 </style>
 </head>
 <body>
@@ -166,7 +204,7 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
       <p class="kicker">Демо-пример · пакет «Открытка»</p>
       <h1>Аня,<br>с днём рождения</h1>
       <p class="hero-sub">Письмо, три кадра и вечер, который хочется перечитать.</p>
-      <a class="scroll" href="#letter">Читать письмо</a>
+      <div class="hero-act"><a class="scroll" href="#letter">Читать письмо</a><button class="hero-show" type="button" aria-label="Открыть кадры на весь экран"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Кадры на весь экран</button></div>
     </div>
   </section>
 
@@ -325,6 +363,109 @@ footer{padding:30px 0 28px;border-top:1px solid rgba(255,255,255,.08);color:var(
     if(Math.abs(dx)<40&&Math.abs(dy)<40)return;
     if(Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1); else step(dy<0?1:-1);
   },{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var hero=document.querySelector('.hero');
+  if(!hero)return;
+  var DATA=[
+    {src:'/assets/gift-lyubimomu.webp',alt:'Аня и Саша на террасе у моря',k:'Открытка',t:'Аня, с днём рождения'},
+    {src:'/assets/gift-primer-her.webp',alt:'Рыжеволосая женщина с зелёными глазами звонко смеётся на террасе у моря',k:'Кадр 1',t:'Её смех'},
+    {src:'/assets/gift-primer-florence.webp',alt:'Пара под летним ливнем на площади Флоренции',k:'Кадр 2',t:'Флоренция, тот самый ливень'},
+    {src:'/assets/gift-primer-sunset.webp',alt:'Силуэты пары на берегу моря на закате',k:'Кадр 3',t:'Закат на море'}
+  ];
+  var show=document.createElement('div');
+  show.className='show'; show.id='show'; show.setAttribute('role','dialog'); show.setAttribute('aria-modal','true'); show.setAttribute('aria-label','Кадры открытки на весь экран');
+  var slidesHtml='',dotsHtml='';
+  DATA.forEach(function(d,i){
+    slidesHtml+='<figure class="sh-slide"><img src="'+d.src+'" alt="'+d.alt+'" decoding="async"><figcaption><span class="sh-k">'+d.k+'</span><span class="sh-t">'+d.t+'</span></figcaption></figure>';
+    dotsHtml+='<button type="button" aria-label="Кадр '+(i+1)+'"></button>';
+  });
+  show.innerHTML='<div class="sh-track">'+slidesHtml+'</div>'+
+    '<div class="sh-count"><span class="sh-n">1</span> / '+DATA.length+'</div>'+
+    '<button type="button" class="sh-x" aria-label="Закрыть">✕</button>'+
+    '<button type="button" class="sh-prev" aria-label="Предыдущий кадр">‹</button>'+
+    '<button type="button" class="sh-next" aria-label="Следующий кадр">›</button>'+
+    '<div class="sh-dots">'+dotsHtml+'</div>'+
+    '<div class="sh-bar"><i></i></div>'+
+    '<span class="sh-hint">колесо · свайп · ← → · Esc — закрыть</span>';
+  document.body.appendChild(show);
+  var track=show.querySelector('.sh-track'),slides=[].slice.call(show.querySelectorAll('.sh-slide')),dots=[].slice.call(show.querySelectorAll('.sh-dots button'));
+  var nEl=show.querySelector('.sh-n'),bar=show.querySelector('.sh-bar i');
+  var cur=0,open=false,last=0,startT=0,raf=0,DUR=6500;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var auto=!reduced;
+  function render(i){
+    cur=(i+DATA.length)%DATA.length;
+    track.style.transform='translate3d('+(-cur*100)+'%,0,0)';
+    nEl.textContent=String(cur+1);
+    dots.forEach(function(d,k){d.classList.toggle('on',k===cur);});
+    slides.forEach(function(s,k){s.classList.remove('is-active');});
+    var s=slides[cur]; void s.offsetWidth; s.classList.add('is-active');
+    startT=Date.now();
+  }
+  function tick(){
+    if(!open){return;}
+    if(auto){
+      var p=(Date.now()-startT)/DUR;
+      if(p>=1){render(cur+1);p=0;}
+      bar.style.transform='scaleX('+Math.min(p,1).toFixed(3)+')';
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function go(d){
+    var now=Date.now();
+    if(now-last<620)return;
+    last=now; render(cur+d);
+  }
+  function openShow(i){
+    if(open)return;
+    open=true; render(i||0);
+    show.classList.add('on');
+    document.documentElement.style.overflow='hidden';
+    show.querySelector('.sh-x').focus({preventScroll:true});
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(tick);
+  }
+  function closeShow(){
+    if(!open)return;
+    open=false; show.classList.remove('on');
+    document.documentElement.style.overflow='';
+    cancelAnimationFrame(raf);
+    heroBtn.focus({preventScroll:true});
+  }
+  var heroBtn=hero.querySelector('.hero-show');
+  if(heroBtn){heroBtn.addEventListener('click',function(e){e.stopPropagation();openShow(0);});}
+  hero.addEventListener('click',function(e){ if(e.target.closest('a,button'))return; openShow(0); });
+  show.querySelector('.sh-x').addEventListener('click',function(e){e.stopPropagation();closeShow();});
+  show.querySelector('.sh-next').addEventListener('click',function(e){e.stopPropagation();go(1);});
+  show.querySelector('.sh-prev').addEventListener('click',function(e){e.stopPropagation();go(-1);});
+  dots.forEach(function(d,k){d.addEventListener('click',function(e){e.stopPropagation();last=0;render(k);});});
+  track.addEventListener('click',function(e){ if(e.target.closest('button'))return; go(1); });
+  document.addEventListener('keydown',function(e){
+    if(!open)return;
+    if(e.key==='Escape')closeShow();
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go(1);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1);}
+  });
+  show.addEventListener('wheel',function(e){
+    if(!open)return;
+    e.preventDefault();
+    var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);
+    var d=(ax>ay?e.deltaX:e.deltaY);
+    if(Math.abs(d)<4)return;
+    go(d>0?1:-1);
+  },{passive:false});
+  var tx=0,ty=0,tt=0;
+  show.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();},{passive:true});
+  show.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+    if(Date.now()-tt>700)return;
+    if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy))return;
+    go(dx<0?1:-1);
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&open){startT=Date.now();} });
 })();
 </script>
 <script data-goatcounter="https://indagor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
