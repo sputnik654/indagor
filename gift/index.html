@@ -486,8 +486,8 @@ section:has(+ .gift-divider){border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.prog{display:none}}
 
 /* --- View Transitions: миниатюры примеров раскрываются в первый экран демо --- */
-img[src$="gift-pkg-thumb-otkrytka.webp"]{view-transition-name:demo-otkrytka}
-img[src$="gift-pkg-thumb-kino.webp"]{view-transition-name:demo-kino}
+img[srcset*="gift-pkg-thumb-otkrytka"]{view-transition-name:demo-otkrytka}
+img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
 </style>
 <script defer src="/assets/analytics.js"></script>
 </head>
@@ -563,7 +563,7 @@ img[src$="gift-pkg-thumb-kino.webp"]{view-transition-name:demo-kino}
 
  <div class="pkg-card">
   <a class="pkg-thumb-link" href="/gift/primer/" title="Смотреть пример «Открытка»" aria-label="Смотреть пример «Открытка»">
-   <img src="/assets/gift-pkg-thumb-otkrytka.webp" width="800" height="450" alt="Пример «Открытка»" loading="lazy" decoding="async">
+   <img src="/assets/gift-pkg-thumb-otkrytka.webp?v=2" srcset="/assets/gift-pkg-thumb-otkrytka.webp?v=2 800w, /assets/gift-pkg-thumb-otkrytka-1600.webp 1600w" sizes="(min-width:900px) 520px, calc(100vw - 44px)" width="1600" height="900" alt="Пример «Открытка»" loading="lazy" decoding="async">
    <span class="pkg-badge">▶ Смотреть пример</span>
   </a>
   <div class="pkg-body">
@@ -575,7 +575,7 @@ img[src$="gift-pkg-thumb-kino.webp"]{view-transition-name:demo-kino}
 
  <div class="pkg-card">
   <a class="pkg-thumb-link" href="/gift/primer-kino/" title="Смотреть пример «Открытка. Кино»" aria-label="Смотреть пример «Открытка. Кино»">
-   <img src="/assets/gift-pkg-thumb-kino.webp" width="800" height="450" alt="Пример «Открытка. Кино»" loading="lazy" decoding="async">
+   <img src="/assets/gift-pkg-thumb-kino.webp?v=2" srcset="/assets/gift-pkg-thumb-kino.webp?v=2 800w, /assets/gift-pkg-thumb-kino-1448.webp 1448w" sizes="(min-width:900px) 520px, calc(100vw - 44px)" width="1448" height="814" alt="Пример «Открытка. Кино»" loading="lazy" decoding="async">
    <span class="pkg-badge">▶ Смотреть пример</span>
   </a>
   <div class="pkg-body">
