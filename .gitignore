@@ -160,3 +160,4 @@ __pycache__/
 
 # Тесты калькулятора — не публикуются на сайте
 video/tests/
+video/README.md
