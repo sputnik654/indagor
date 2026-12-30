@@ -125,6 +125,12 @@ html{scrollbar-color:#3a372f #0b0d0c}
 .orderText{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:1px solid #444136;background:#0d0f0e;color:#e6e0d4;font:13px/1.55 var(--sans);resize:vertical}
 .resultActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .copyStatus{font-size:12px;color:var(--ok);min-height:18px;margin:10px 0 0}
+.nextSteps{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(214,173,99,.05)}
+.nextSteps h3{font:400 19px/1.25 var(--serif);margin:0 0 6px;color:var(--ink)}
+.nextSteps p{margin:8px 0;color:#c6c0b3;font-size:13px;line-height:1.6}
+.nextSteps ol,.nextSteps ul{margin:6px 0 0;padding-left:20px;color:#c6c0b3;font-size:13px;line-height:1.6}
+.nextSteps li{margin:5px 0}
+.nextSteps .nextLead{margin:14px 0 0;color:#e8e1d4}
 .footer{text-align:center;color:#777469;font-size:11px;margin-top:26px;line-height:1.8}
 .footer a{color:#9a9587;text-decoration:none;margin:0 8px}
 .footer a:hover{color:var(--gold2)}
@@ -226,9 +232,11 @@ html{scrollbar-color:#3a372f #0b0d0c}
     <div class="resultActions">
       <button type="button" class="btn" id="copyOrder">Скопировать сводку</button>
       <a class="btn ghost" id="tgLink" href="https://t.me/INDAGOR_CEO" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+      <a class="btn ghost" id="mailLink" href="mailto:ceo@indagor.online">Отправить на почту</a>
     </div>
     <p class="copyStatus" id="copyStatus" aria-live="polite"></p>
     <p class="subtle" id="hint5b"></p>
+    <div class="nextSteps" id="nextSteps"></div>
   </section>
 
   <div class="nav">
@@ -523,6 +531,7 @@ html{scrollbar-color:#3a372f #0b0d0c}
     if(n === 3){ renderParams(); }
     if(n === 4){ renderExtras(); }
     if(state.step === 5){ $("orderText").value = buildOrderText(); }
+    updateMail();
     if(n === 4){ $("hint4").textContent = isFilm() ? T.step4HintFilm : T.step4Hint; }
     $("mbar").classList.toggle("hidden", n === 5);
     update();
@@ -646,6 +655,11 @@ html{scrollbar-color:#3a372f #0b0d0c}
   $("mDiscuss").addEventListener("click", openContact);
   $("copyOrder").addEventListener("click", function(){ copyText($("orderText").value).then(setStatus); });
   $("orderText").addEventListener("focus", function(){ try{ this.select(); }catch(e){} });
+  function updateMail(){
+    var a = $("mailLink"); if(!a) return;
+    a.href = "mailto:" + C.contact.email + "?subject=" + encodeURIComponent(C.contact.emailSubject || "") + "&body=" + encodeURIComponent($("orderText").value);
+  }
+  $("orderText").addEventListener("input", updateMail);
 
   /* ---------- старт ---------- */
   $("hint1").textContent = T.step1Hint;
@@ -655,6 +669,9 @@ html{scrollbar-color:#3a372f #0b0d0c}
   $("hint5").textContent = T.step5Hint;
   $("hint5b").textContent = T.resultHint;
   $("tgLink").href = C.contact.telegramUrl;
+  $("nextSteps").innerHTML = "<h3>" + T.nextTitle + "</h3><ol>" + T.nextSteps.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ol>" +
+    "<p class=\"nextLead\">" + T.tellTitle + "</p><ul>" + T.tellItems.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+    "<p class=\"subtle\" style=\"margin-bottom:0\">" + T.nextNote + "</p>";
   show(1, { silent:true });
 })();
 </script>
