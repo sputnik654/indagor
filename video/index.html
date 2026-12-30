@@ -521,15 +521,24 @@ html{scrollbar-color:#3a372f #0b0d0c}
     document.querySelectorAll(".progress span").forEach(function(s, i){ s.classList.toggle("on", state.step === 5 ? true : i < state.step); });
   }
 
+  /* ---------- аналитика: анонимные события GoatCounter (без cookie) ---------- */
+  var gcSent = {};
+  function gcEvent(path, title){
+    if(gcSent[path]) return;
+    gcSent[path] = 1;
+    try{ if(window.goatcounter && typeof window.goatcounter.count === "function"){ window.goatcounter.count({ path: path, title: title, event: true }); } }catch(e){}
+  }
+
   /* ---------- шаги ---------- */
   function show(n, opts){
     state.step = n;
     ["step1","step2","step3","step4","step5"].forEach(function(id, i){ $(id).classList.toggle("hidden", i !== n - 1); });
     $("back").disabled = n === 1;
     $("forward").textContent = n === 4 ? "Показать итог" : "Продолжить";
-    if(n === 2){ renderFormats(); }
-    if(n === 3){ renderParams(); }
-    if(n === 4){ renderExtras(); }
+    if(n === 2){ renderFormats(); gcEvent("/video/step-2", "Калькулятор: выбор формата"); }
+    if(n === 3){ renderParams(); gcEvent("/video/step-3", "Калькулятор: параметры"); }
+    if(n === 4){ renderExtras(); gcEvent("/video/step-4", "Калькулятор: дополнения"); }
+    if(n === 5){ gcEvent("/video/result", "Калькулятор: получен расчёт"); }
     if(state.step === 5){ $("orderText").value = buildOrderText(); }
     updateMail();
     if(n === 4){ $("hint4").textContent = isFilm() ? T.step4HintFilm : T.step4Hint; }
@@ -647,19 +656,21 @@ html{scrollbar-color:#3a372f #0b0d0c}
   }
   function openContact(){
     if(!state.format){ return; }
+    gcEvent("/video/telegram", "Калькулятор: переход в Telegram");
     var text = buildOrderText();
     try{ window.open(C.contact.telegramUrl, "_blank", "noopener"); }catch(e){}
     copyText(text).then(setStatus);
   }
   $("discuss").addEventListener("click", openContact);
   $("mDiscuss").addEventListener("click", openContact);
-  $("copyOrder").addEventListener("click", function(){ copyText($("orderText").value).then(setStatus); });
+  $("copyOrder").addEventListener("click", function(){ gcEvent("/video/copy", "Калькулятор: копирование сводки"); copyText($("orderText").value).then(setStatus); });
   $("orderText").addEventListener("focus", function(){ try{ this.select(); }catch(e){} });
   function updateMail(){
     var a = $("mailLink"); if(!a) return;
     a.href = "mailto:" + C.contact.email + "?subject=" + encodeURIComponent(C.contact.emailSubject || "") + "&body=" + encodeURIComponent($("orderText").value);
   }
   $("orderText").addEventListener("input", updateMail);
+  $("mailLink").addEventListener("click", function(){ gcEvent("/video/email", "Калькулятор: письмо на почту"); });
 
   /* ---------- старт ---------- */
   $("hint1").textContent = T.step1Hint;
