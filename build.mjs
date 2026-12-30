@@ -13,6 +13,7 @@ const OUT = path.join(SRC, "dist");
 // Исключения на уровне корня и на любой глубине
 const EXCLUDE_ANY = new Set([
   ".git", "node_modules", "dist", ".wrangler",
+  "tests",
   "functions", "package.json", "package-lock.json",
   "CNAME", ".nojekyll", ".gitignore", ".github", "build.mjs", "wrangler.toml",
 ]);

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080909">
+<title>Калькулятор кино — INDAGOR</title>
+<meta name="description" content="Видео из фотографий, персональный фильм и рекламный ролик: калькулятор кино INDAGOR покажет предварительную стоимость до обсуждения проекта.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://indagor.ru/video/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Калькулятор кино — INDAGOR">
+<meta property="og:description" content="Соберите задачу на видео за четыре шага и получите предварительный ориентир по стоимости.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indagor.ru/video/">
+<meta property="og:site_name" content="INDAGOR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://indagor.ru/og-image.jpg">
+<meta property="og:image:alt" content="Калькулятор кино INDAGOR">
+<meta name="twitter:title" content="Калькулятор кино — INDAGOR">
+<meta name="twitter:description" content="Соберите задачу на видео за четыре шага и получите предварительный ориентир по стоимости.">
+<meta name="twitter:image" content="https://indagor.ru/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Калькулятор кино",
+      "description": "Видео из фотографий, персональный фильм и рекламный ролик: калькулятор кино INDAGOR покажет предварительную стоимость до обсуждения проекта.",
+      "url": "https://indagor.ru/video/",
+      "inLanguage": "ru",
+      "isPartOf": { "@id": "https://indagor.ru/#organization", "@type": "Organization", "name": "INDAGOR", "url": "https://indagor.ru/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://indagor.ru/" },
+        { "@type": "ListItem", "position": 2, "name": "Калькулятор кино", "item": "https://indagor.ru/video/" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#080909;--panel:#101211;--gold:#d6ad63;--gold2:#f3d99d;--ink:#f4f1e9;--muted:#b9b6ab;--line:rgba(214,173,99,.18);--soft:rgba(214,173,99,.12);--ok:#b5c7a0;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Inter,Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#2a2216 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+button,a{font:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:26px 22px 60px}
+.brand{display:inline-flex;align-items:center;gap:14px;margin-bottom:40px;text-decoration:none}
+.brand-img{width:52px;height:52px;display:block;object-fit:contain}
+.brand-name{font-size:26px;letter-spacing:.2em;font-weight:800;line-height:1.1;background:linear-gradient(180deg,#f3d99d 0%,#d6ad63 50%,#b8873b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f3d99d}
+.brand-sub{display:block;color:var(--gold);font-size:9px;font-weight:500;letter-spacing:.18em;margin-top:4px;-webkit-text-fill-color:var(--gold)}
+.hero{max-width:790px;margin:0 0 28px}
+.eyebrow,.stepno{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 clamp(34px,5vw,54px)/1.07 var(--serif);letter-spacing:-.02em;margin:12px 0}
+.lead{max-width:700px;color:#c9c5ba;font-size:15px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,.8fr);gap:18px;align-items:start}
+.wizard,.summary{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff08,transparent 38%),var(--panel)}
+.wizard{padding:clamp(20px,3vw,30px)}
+.summary{padding:23px;position:sticky;top:16px}
+.progress{display:flex;gap:6px;margin-bottom:26px}
+.progress span{height:3px;flex:1;background:#35332c;border-radius:4px;transition:background .2s}
+.progress span.on{background:var(--gold)}
+.stephead{margin-bottom:20px}
+.stephead h2{font:400 28px/1.2 var(--serif);margin:8px 0}
+.stephead h2:focus{outline:none}
+.hint{font-size:13px;color:var(--muted);margin:0;max-width:660px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{position:relative;text-align:left;width:100%;min-height:118px;padding:17px;border:1px solid #444136;border-radius:12px;background:#141613;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.pick:hover{border-color:#a88a55}
+.pick[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(135deg,#d6ad6326,#d6ad6307);box-shadow:inset 0 0 0 1px rgba(214,173,99,.25)}
+.pick[aria-pressed=true]:after{content:"✓";position:absolute;top:12px;right:14px;color:var(--gold2);font-size:13px}
+.pick b{display:block;font-size:14px;margin-bottom:6px;padding-right:20px}
+.pick span{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+.pick em{display:block;color:var(--gold2);font-style:normal;font-size:11px;margin-top:12px}
+.field{margin:22px 0}
+.field>label,.field>.flabel{display:block;font-size:13px;color:#e8e1d4;margin-bottom:9px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:10px 13px;border:1px solid #454136;border-radius:9px;background:#141613;color:#ded9ce;cursor:pointer;font-size:12px;text-align:left;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#a88a55}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--soft);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(214,173,99,.2)}
+.opt[aria-pressed=true]:before{content:"✓ ";color:var(--gold2);font-weight:600}
+html{scrollbar-color:#3a372f #0b0d0c}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0b0d0c}
+::-webkit-scrollbar-thumb{background:#3a372f;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:#574c33}
+.note{margin-top:16px;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(214,173,99,.07);color:#c6c0b3;font-size:12px;border-radius:0 8px 8px 0}
+.note a{color:var(--gold2)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:9px;padding:12px 18px;background:var(--gold);color:#17140e;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.sumtop{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.summary h2{font:400 23px/1.2 var(--serif);margin:8px 0 16px}
+.amount{font:400 clamp(34px,4vw,42px)/1 var(--serif);color:var(--gold2);margin:8px 0}
+.amount.small{font-size:26px}
+.amountnote{font-size:11px;color:var(--muted);margin-top:8px}
+.amountnote.warning{color:#e4c995}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.sumlabel{font-size:11px;color:var(--gold);margin-bottom:5px}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12px;color:#bcb8ad}
+.sumrow b{font-weight:500;color:#eee9df;text-align:right}
+.includes{list-style:none;padding:0;margin:12px 0;color:#c5c0b5;font-size:11px}
+.includes li{padding:4px 0}
+.includes li:before{content:"✓";color:var(--gold);margin-right:8px}
+.summary .btn{width:100%;margin-top:12px}
+.sidehint{font-size:11px;color:var(--muted);margin-top:8px;min-height:16px}
+.fine{font-size:11px;color:#9c978b;line-height:1.6;margin-top:14px}
+.resultCard{border:1px solid var(--line);border-radius:14px;padding:18px;background:#141613}
+.resultAmount{font:400 34px/1.1 var(--serif);color:var(--gold2);margin:0 0 6px}
+.resultNote{font-size:12px;color:var(--muted)}
+.resultRows{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.orderText{width:100%;margin-top:14px;padding:12px;border-radius:10px;border:1px solid #444136;background:#0d0f0e;color:#e6e0d4;font:13px/1.55 var(--sans);resize:vertical}
+.resultActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.copyStatus{font-size:12px;color:var(--ok);min-height:18px;margin:10px 0 0}
+.footer{text-align:center;color:#777469;font-size:11px;margin-top:26px;line-height:1.8}
+.footer a{color:#9a9587;text-decoration:none;margin:0 8px}
+.footer a:hover{color:var(--gold2)}
+.hidden{display:none!important}
+.subtle{font-size:11px;color:var(--muted)}
+.mbar{display:none}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .summary{position:static;order:2;margin-top:18px}
+  .wrap{padding:18px 13px 96px}
+  .brand{margin-bottom:26px}
+  .brand-img{width:44px;height:44px}
+  .brand-name{font-size:21px}
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0c0e0d;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+  .mbar .mp{font-size:10px;color:var(--muted);line-height:1.2}
+  .mbar .mp b{display:block;font-size:16px;color:var(--gold2);font-weight:600}
+  .mbar .btn{padding:11px 16px}
+}
+@media(max-width:520px){
+  .cards{grid-template-columns:1fr}
+  .pick{min-height:unset}
+  .stephead h2{font-size:25px}
+  .nav .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="/" aria-label="INDAGOR — на главную">
+  <img class="brand-img" src="/assets/brand-logo.webp" alt="" width="52" height="52" decoding="async">
+  <span class="brand-name">INDAGOR<span class="brand-sub">INTELLIGENT DIGITAL SYSTEMS</span></span>
+</a>
+
+<section class="hero">
+  <div class="eyebrow">Индивидуальное видеопроизводство</div>
+  <h1>Какую историю<br>мы создадим?</h1>
+  <p class="lead">Ответьте на несколько простых вопросов. Мы поможем определить формат, учтём характер сцен и покажем предварительный ориентир — без технических терминов и скрытых доплат.</p>
+</section>
+
+<div class="layout">
+<main class="wizard">
+  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+
+  <section id="step1">
+    <div class="stephead">
+      <div class="stepno">Шаг 01 · Направление</div>
+      <h2 tabindex="-1" id="h1">Для кого создаём видео?</h2>
+      <p class="hint" id="hint1"></p>
+    </div>
+    <div class="cards" id="dirCards">
+      <button class="pick" type="button" data-direction="personal" aria-pressed="false"><b>Для себя и близких</b><span>Подарок, семейная история, личное поздравление или авторский фильм.</span><em>Персональное видео</em></button>
+      <button class="pick" type="button" data-direction="business" aria-pressed="false"><b>Для бизнеса</b><span>Реклама продукта, услуги или бренда. Имиджевый и презентационный ролик.</span><em>Коммерческое видео</em></button>
+    </div>
+    <div class="note" id="note1"></div>
+  </section>
+
+  <section id="step2" class="hidden">
+    <div class="stephead">
+      <div class="stepno">Шаг 02 · Формат</div>
+      <h2 tabindex="-1" id="formatTitle"></h2>
+      <p class="hint" id="formatHint"></p>
+    </div>
+    <div class="cards" id="formats"></div>
+    <div class="note" id="formatNote"></div>
+  </section>
+
+  <section id="step3" class="hidden">
+    <div class="stephead">
+      <div class="stepno">Шаг 03 · Параметры</div>
+      <h2 tabindex="-1">Каким будет видео?</h2>
+      <p class="hint" id="hint3"></p>
+    </div>
+    <div id="parameters"></div>
+  </section>
+
+  <section id="step4" class="hidden">
+    <div class="stephead">
+      <div class="stepno">Шаг 04 · Дополнения</div>
+      <h2 tabindex="-1">Что ещё добавить?</h2>
+      <p class="hint" id="hint4"></p>
+    </div>
+    <div id="extras"></div>
+  </section>
+
+  <section id="step5" class="hidden">
+    <div class="stephead">
+      <div class="stepno">Итог</div>
+      <h2 tabindex="-1">Ваш предварительный расчёт</h2>
+      <p class="hint" id="hint5"></p>
+    </div>
+    <div class="resultCard">
+      <div class="resultAmount" id="resPrice"></div>
+      <div class="resultNote" id="resNote"></div>
+      <div class="resultRows" id="resRows"></div>
+    </div>
+    <label class="subtle" for="orderText" style="display:block;margin-top:14px">Текст сводки — можно отредактировать перед отправкой</label>
+    <textarea id="orderText" class="orderText" rows="12" spellcheck="false"></textarea>
+    <div class="resultActions">
+      <button type="button" class="btn" id="copyOrder">Скопировать сводку</button>
+      <a class="btn ghost" id="tgLink" href="https://t.me/INDAGOR_CEO" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+    </div>
+    <p class="copyStatus" id="copyStatus" aria-live="polite"></p>
+    <p class="subtle" id="hint5b"></p>
+  </section>
+
+  <div class="nav">
+    <button class="btn ghost" id="back" type="button" disabled>Назад</button>
+    <button class="btn" id="forward" type="button">Продолжить</button>
+  </div>
+</main>
+
+<aside class="summary" aria-live="polite" aria-label="Предварительный расчёт">
+  <div class="sumtop">Ваш предварительный расчёт</div>
+  <h2 id="sumTitle">Видеопроизводство</h2>
+  <div class="amount" id="sumPrice">—</div>
+  <div class="amountnote" id="sumNote"></div>
+  <div class="rule"></div>
+  <div class="sumlabel">Состав заказа</div>
+  <div id="sumRows"></div>
+  <div class="rule"></div>
+  <div class="sumlabel">Что входит в производство</div>
+  <ul class="includes" id="includes"></ul>
+  <button class="btn" id="discuss" type="button" disabled>Обсудить проект</button>
+  <p class="sidehint" id="sideHint" aria-live="polite"></p>
+  <div class="fine" id="fine"></div>
+</aside>
+</div>
+
+<div class="footer">
+  <div><a href="/">Главная</a><a href="/gift/">Сайты-подарки</a><a href="/offer/">Оферта</a><a href="/privacy/">Конфиденциальность</a></div>
+  <div>INDAGOR · Находим точки роста · Дизайн. Разработка. Digital.</div>
+</div>
+</div>
+
+<div class="mbar" id="mbar">
+  <div class="mp">Предварительно<b id="mPrice">—</b></div>
+  <button class="btn" id="mDiscuss" type="button" disabled>Обсудить проект</button>
+</div>
+
+<script src="config.js"></script>
+<script defer src="/assets/analytics.js"></script>
+<script>
+(function(){
+  "use strict";
+  var C = window.INDAGOR_VIDEO_CONFIG;
+  if(!C){ return; }
+  var T = C.texts;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function money(n){ return (Math.round(n/100)*100).toLocaleString("ru-RU") + " ₽"; }
+  function fmt(label, arr){ for(var i=0;i<arr.length;i++){ if(String(arr[i].id)===String(label)) return arr[i]; } return null; }
+  function formatDef(dir, id){ var a=C.formats[dir]||[]; for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
+  function validDurations(dir, id){
+    var t = (C.prices[dir]||{})[id] || {};
+    return Object.keys(t).map(Number).sort(function(a,b){ return a-b; }).concat([99999]);
+  }
+  function defaultDuration(id){ return id === "ad" ? 40 : 30; }
+  function isSimple(){ return state.direction === "personal" && state.format === "photoStory"; }
+  function isFilm(){ return state.direction === "personal" && state.format === "film"; }
+  function maxComplex(){
+    if(!isFilm() || !state.duration || state.duration === 99999) return 0;
+    return Math.ceil(state.duration / C.addons.film.complexSegmentSec);
+  }
+  function clampFilmSegments(){
+    var mx = maxComplex();
+    if((state.complex || 0) > mx) state.complex = mx;
+    if((state.crowd || 0) > mx) state.crowd = mx;
+    if(mx > 0){
+      if(!state.filmVoiceSeg || state.filmVoiceSeg < 1) state.filmVoiceSeg = 1;
+      if(state.filmVoiceSeg > mx) state.filmVoiceSeg = mx;
+    } else {
+      state.filmVoiceSeg = 1;
+    }
+  }
+  function plural(n, one, few, many){
+    var n10 = n % 10, n100 = n % 100;
+    if(n10 === 1 && n100 !== 11) return one;
+    if(n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+  function filmVoiceCost(){
+    if(state.filmVoice !== "clone") return 0;
+    var a = C.addons.film;
+    return a.voiceCloneBase + a.voiceClonePer30 * Math.max(1, state.filmVoiceSeg || 1);
+  }
+  function filmAddons(){
+    var a = C.addons.film;
+    var script = state.filmScript === "write" ? a.script : 0;
+    var cx = (state.complex || 0) * a.complexSegmentPrice;
+    var crowd = (state.crowd || 0) * a.crowdSegmentPrice;
+    return { script: script, complex: cx, crowd: crowd, voice: filmVoiceCost(), total: script + cx + crowd + filmVoiceCost() };
+  }
+  function durLabel(d){
+    var o = C.durationLabels && C.durationLabels[state.format];
+    if(o && o[d]) return o[d];
+    return C.durations[d] || String(d);
+  }
+  function customNote(){
+    var n = C.customNotes && C.customNotes[state.format];
+    return n || T.over15Note;
+  }
+
+  var state = {
+    direction: null,
+    format: null,
+    duration: null,
+    filmScript: "ready",
+    filmVoice: "ai",
+    filmVoiceSeg: 1,
+    complex: 0,
+    crowd: 0,
+    gift: "none",
+    voice: "no",
+    aspect: "vertical",
+    step: 1
+  };
+
+  /* ---------- расчёт ---------- */
+  function priceInfo(){
+    if(!state.direction || !state.format){ return { amount:null, kind:"empty", note:T.emptyNote }; }
+    if(state.duration === 99999){ return { amount:null, kind:"custom", note:customNote() }; }
+    var row = C.prices[state.direction][state.format][state.duration];
+    if(row === undefined || row === null){ return { amount:null, kind:"custom", note:customNote() }; }
+    if(isFilm()){
+      return { amount: row + filmAddons().total, kind:"sum", note:T.priceNote };
+    }
+    var amount = (typeof row === "number") ? row : row[state.level];
+    return { amount:amount, kind:"sum", note:T.priceNote };
+  }
+  function priceFrom(dir, id){
+    var t = (C.prices[dir]||{})[id]; if(!t){ return ""; }
+    var min = Infinity;
+    Object.keys(t).forEach(function(k){
+      if(Number(k) === 99999) return;
+      var v = t[k];
+      if(typeof v === "number"){ if(v < min) min = v; }
+      else { v.forEach(function(x){ if(x < min) min = x; }); }
+    });
+    return isFinite(min) ? "от " + money(min) : "";
+  }
+
+  /* ---------- тексты сводки ---------- */
+  function currentRows(){
+    var rows = [];
+    if(!state.direction) return rows;
+    rows.push(["Направление", state.direction === "personal" ? "Для себя и близких" : "Для бизнеса"]);
+    var f = formatDef(state.direction, state.format);
+    rows.push(["Формат", f ? f.title : "—"]);
+    rows.push(["Длительность", durLabel(state.duration) || "—"]);
+    if(isFilm()){
+      rows.push(["Сценарий", state.filmScript === "write" ? "Написать: драматургия и таймкоды (+" + money(C.addons.film.script) + ")" : "Готов"]);
+      var k = state.complex || 0;
+      rows.push(["Сложные сцены", k ? k + " " + plural(k, "отрезок", "отрезка", "отрезков") + " по " + C.addons.film.complexSegmentSec + " с (+" + money(k * C.addons.film.complexSegmentPrice) + ")" : "Нет"]);
+      var cr = state.crowd || 0;
+      rows.push(["Персонажи", cr ? "Более двух: " + cr + " " + plural(cr, "отрезок", "отрезка", "отрезков") + " по " + C.addons.film.complexSegmentSec + " с (+" + money(cr * C.addons.film.crowdSegmentPrice) + ")" : "1–2 персонажа"]);
+      var fv = C.filmVoices.filter(function(v){ return v.id === state.filmVoice; })[0];
+      rows.push(["Озвучка", state.filmVoice === "clone" ? "Персональный голос: " + Math.max(1, state.filmVoiceSeg || 1) + " " + plural(Math.max(1, state.filmVoiceSeg || 1), "отрезок", "отрезка", "отрезков") + " (+" + money(filmVoiceCost()) + ")" : (fv ? fv.label : "—")]);
+    }
+    rows.push(["Дополнения", extrasShort()]);
+    return rows;
+  }
+  function extrasShort(){
+    if(state.direction === "personal"){
+      var g = fmt(state.gift, C.gifts);
+      return g ? g.label : "Нет";
+    }
+    var v = fmt(state.voice, C.voices), a = fmt(state.aspect, C.aspects);
+    return (v ? (v.short || v.label) : "—") + "; кадр " + (a ? (a.short || a.label) : "—");
+  }
+  function buildOrderText(){
+    var rows = currentRows();
+    var pi = priceInfo();
+    var lines = ["Здравствуйте! Хочу обсудить проект видеопроизводства INDAGOR."];
+    rows.forEach(function(r){ if(r[0] !== "Дополнения") lines.push(r[0] + ": " + r[1] + "."); });
+    lines.push("Дополнения: " + extrasShort() + ".");
+    lines.push("Предварительная стоимость: " + (pi.amount === null ? "индивидуальный расчёт." : money(pi.amount) + "."));
+    lines.push("Прошу уточнить состав и окончательную смету.");
+    return lines.join("\n");
+  }
+
+  /* ---------- рендер выбора ---------- */
+  function optionsHtml(items, group, current){
+    return items.map(function(it){
+      return '<button type="button" class="opt" data-group="' + group + '" data-value="' + it.value + '" aria-pressed="' + (String(it.value) === String(current)) + '">' +
+             it.label + (it.desc ? '<span class="subtle" style="display:block;margin-top:3px">' + it.desc + '</span>' : "") + '</button>';
+    }).join("");
+  }
+  function renderFormats(){
+    var isP = state.direction === "personal";
+    $("formatTitle").textContent = isP ? T.step2TitlePersonal : T.step2TitleBusiness;
+    $("formatHint").textContent = isP ? T.step2HintPersonal : T.step2HintBusiness;
+    var fnote = isP ? T.step2NotePersonal : T.step2NoteBusiness;
+    $("formatNote").textContent = fnote;
+    $("formatNote").style.display = fnote ? "" : "none";
+    var list = C.formats[state.direction] || [];
+    $("formats").innerHTML = list.map(function(f){
+      return '<button class="pick" type="button" data-format="' + f.id + '" aria-pressed="' + (state.format === f.id) + '"><b>' + f.title + '</b><span>' + f.desc + '</span><em>' + priceFrom(state.direction, f.id) + '</em></button>';
+    }).join("");
+  }
+  function renderParams(){
+    var html = "";
+    var durs = validDurations(state.direction, state.format).map(function(d){ return { value:d, label:durLabel(d) }; });
+    html += '<div class="field"><div class="flabel">Примерная продолжительность</div><div class="options" id="optDuration">' + optionsHtml(durs, "duration", state.duration) + '</div></div>';
+    if(isFilm()){
+      var fscripts = C.filmScripts.map(function(s){ return { value:s.id, label:s.label, desc:s.desc }; });
+      html += '<div class="field"><div class="flabel">Сценарий</div><div class="options" id="optFilmScript">' + optionsHtml(fscripts, "filmScript", state.filmScript) + '</div></div>';
+      var cx = [{ value:0, label:"Нет" }];
+      var mx = maxComplex();
+      for(var i = 1; i <= mx; i++){
+        cx.push({ value:i, label: i + " " + plural(i, "отрезок", "отрезка", "отрезков") + " по " + C.addons.film.complexSegmentSec + " с (+" + money(i * C.addons.film.complexSegmentPrice) + ")" });
+      }
+      html += '<div class="field"><div class="flabel">Сложные сцены в эпизоде</div><div class="options" id="optComplex">' + optionsHtml(cx, "complex", state.complex) + '</div><p class="subtle" style="margin:8px 0 0">' + T.filmComplexHint + '</p></div>';
+      var cw = [{ value:0, label:"Нет (1–2 персонажа)" }];
+      for(var j = 1; j <= mx; j++){
+        cw.push({ value:j, label: j + " " + plural(j, "отрезок", "отрезка", "отрезков") + " по " + C.addons.film.complexSegmentSec + " с (+" + money(j * C.addons.film.crowdSegmentPrice) + ")" });
+      }
+      html += '<div class="field"><div class="flabel">Более двух персонажей в эпизоде</div><div class="options" id="optCrowd">' + optionsHtml(cw, "crowd", state.crowd) + '</div><p class="subtle" style="margin:8px 0 0">' + T.filmCrowdHint + '</p></div>';
+      html += '<div class="note">' + T.step3NoteFilm + '</div>';
+    } else if(isSimple()){
+      html += '<div class="note">' + T.step3NotePhoto + '</div>';
+    } else {
+      html += '<div class="note">' + T.step3NoteBusiness + '</div>';
+    }
+    $("parameters").innerHTML = html;
+  }
+  function renderExtras(){
+    var html = "";
+    if(state.direction === "personal"){
+      if(isFilm()){
+        var fvoices = C.filmVoices.map(function(v){ return { value:v.id, label:v.label, desc:v.desc }; });
+        html += '<div class="field"><div class="flabel">Озвучка</div><div class="options" id="optFilmVoice">' + optionsHtml(fvoices, "filmVoice", state.filmVoice) + '</div></div>';
+        if(state.filmVoice === "clone"){
+          var vmx = Math.max(1, maxComplex());
+          var segs = [];
+          for(var si = 1; si <= vmx; si++){
+            segs.push({ value:si, label: si + " " + plural(si, "отрезок", "отрезка", "отрезков") + " — +" + money(si * C.addons.film.voiceClonePer30) });
+          }
+          html += '<div class="field"><div class="flabel">В скольких 30-секундных отрезках звучит персональный голос</div><div class="options" id="optFilmVoiceSeg">' + optionsHtml(segs, "filmVoiceSeg", state.filmVoiceSeg) + '</div><p class="subtle" style="margin:8px 0 0">' + T.filmVoiceSegHint + '</p></div>';
+        }
+      }
+      var gifts = C.gifts.map(function(g){ return { value:g.id, label:g.label }; });
+      html += '<div class="field"><div class="flabel">' + T.giftQuestion + '</div><p class="subtle" style="margin:0 0 10px">' + T.giftNote + '</p><div class="options" id="optGift">' + optionsHtml(gifts, "gift", state.gift) + '</div></div>';
+      html += '<div class="note"><a href="' + C.contact.giftPageUrl + '" target="_blank" rel="noopener noreferrer">' + T.giftLinkText + '</a></div>';
+    } else {
+      var voices = C.voices.map(function(v){ return { value:v.id, label:v.label + (v.note ? " (" + v.note + ")" : "") }; });
+      var aspects = C.aspects.map(function(a){ return { value:a.id, label:a.label + (a.note ? " (" + a.note + ")" : "") }; });
+      html += '<div class="field"><div class="flabel">Нужна ли озвучка?</div><div class="options" id="optVoice">' + optionsHtml(voices, "voice", state.voice) + '</div></div>';
+      html += '<div class="field"><div class="flabel">Формат кадра</div><div class="options" id="optAspect">' + optionsHtml(aspects, "aspect", state.aspect) + '</div></div>';
+      html += '<div class="note">' + T.businessNote + '</div>';
+    }
+    $("extras").innerHTML = html;
+  }
+
+  /* ---------- обновление сводки ---------- */
+  function update(){
+    var pi = priceInfo();
+    var isP = state.direction === "personal";
+    $("sumTitle").textContent = !state.direction ? "Видеопроизводство" : (isP ? "Персональное видео" : "Видео для бизнеса");
+    var priceEl = $("sumPrice");
+    priceEl.classList.toggle("small", pi.kind !== "sum");
+    priceEl.textContent = pi.kind === "sum" ? money(pi.amount) : (pi.kind === "custom" ? "Индивидуальный расчёт" : "—");
+    $("sumNote").textContent = pi.note;
+    $("sumNote").classList.toggle("warning", pi.kind === "custom");
+
+    var rows = currentRows();
+    $("sumRows").innerHTML = rows.map(function(r){ return '<div class="sumrow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join("") || '<div class="sumrow"><span>Выберите направление</span><b>—</b></div>';
+
+    $("includes").innerHTML = T.includes.map(function(t){ return "<li>" + t + "</li>"; }).join("");
+    $("fine").textContent = T.fine;
+
+    // итоговый экран
+    $("resPrice").textContent = priceEl.textContent;
+    $("resNote").textContent = pi.note;
+    $("resRows").innerHTML = rows.map(function(r){ return '<div class="sumrow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join("");
+    if($("orderText").value !== buildOrderText() || state.step === 5){ $("orderText").value = buildOrderText(); }
+
+    var ready = !!state.format;
+    $("discuss").disabled = !ready;
+    $("mDiscuss").disabled = !ready;
+    $("mPrice").textContent = pi.kind === "sum" ? money(pi.amount) : (pi.kind === "custom" ? "Индивидуально" : "—");
+
+    // навигация
+    $("forward").disabled = state.step === 1 && !state.direction;
+    $("forward").classList.toggle("hidden", state.step === 5);
+    document.querySelectorAll(".progress span").forEach(function(s, i){ s.classList.toggle("on", state.step === 5 ? true : i < state.step); });
+  }
+
+  /* ---------- шаги ---------- */
+  function show(n, opts){
+    state.step = n;
+    ["step1","step2","step3","step4","step5"].forEach(function(id, i){ $(id).classList.toggle("hidden", i !== n - 1); });
+    $("back").disabled = n === 1;
+    $("forward").textContent = n === 4 ? "Показать итог" : "Продолжить";
+    if(n === 2){ renderFormats(); }
+    if(n === 3){ renderParams(); }
+    if(n === 4){ renderExtras(); }
+    if(state.step === 5){ $("orderText").value = buildOrderText(); }
+    if(n === 4){ $("hint4").textContent = isFilm() ? T.step4HintFilm : T.step4Hint; }
+    $("mbar").classList.toggle("hidden", n === 5);
+    update();
+    if(!opts || !opts.silent){
+      var h = $(n === 1 ? "h1" : (n === 2 ? "formatTitle" : null));
+      if(h){ try{ h.focus({ preventScroll:true }); }catch(e){ h.focus(); } }
+      if(window.innerWidth < 900){
+        var top = document.querySelector(".wizard").getBoundingClientRect().top + window.pageYOffset - 12;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }
+    }
+  }
+
+  /* ---------- обработчики ---------- */
+  $("dirCards").addEventListener("click", function(e){
+    var b = e.target.closest("[data-direction]"); if(!b) return;
+    var dir = b.getAttribute("data-direction");
+    if(state.direction !== dir){
+      state.direction = dir;
+      // сбрасываем только параметры предыдущей ветки
+      var first = (C.formats[dir] || [])[0];
+      state.format = first ? first.id : null;
+      state.gift = "none";
+      state.voice = "no";
+      state.aspect = "vertical";
+      state.filmScript = "ready";
+      state.filmVoice = "ai";
+      state.filmVoiceSeg = 1;
+      state.complex = 0;
+      state.crowd = 0;
+      state.duration = state.format ? defaultDuration(state.format) : null;
+    }
+    document.querySelectorAll("[data-direction]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    show(2);
+  });
+
+  $("formats").addEventListener("click", function(e){
+    var b = e.target.closest("[data-format]"); if(!b) return;
+    var id = b.getAttribute("data-format");
+    if(state.format !== id){
+      state.format = id;
+      var vd = validDurations(state.direction, id);
+      if(vd.indexOf(state.duration) === -1){
+        state.duration = defaultDuration(id);
+        if(vd.indexOf(state.duration) === -1) state.duration = vd[0];
+      }
+      if(isFilm()) clampFilmSegments();
+    }
+    $("formats").querySelectorAll("[data-format]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    update();
+  });
+
+  function onOptionClick(e){
+    var b = e.target.closest("button.opt"); if(!b) return;
+    var group = b.getAttribute("data-group"); if(!group) return;
+    var raw = b.getAttribute("data-value");
+    var val = /^\d+$/.test(raw) ? Number(raw) : raw;
+    state[group] = val;
+    if(group === "duration" && isFilm()){
+      clampFilmSegments();
+      renderParams();
+      update();
+      return;
+    }
+    if(group === "filmVoice" && isFilm()){
+      clampFilmSegments();
+      renderExtras();
+      update();
+      return;
+    }
+    var box = b.parentNode;
+    box.querySelectorAll('button.opt').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? "true" : "false"); });
+    update();
+  }
+  $("parameters").addEventListener("click", onOptionClick);
+  $("extras").addEventListener("click", onOptionClick);
+
+  $("back").addEventListener("click", function(){ if(state.step > 1) show(state.step - 1); });
+  $("forward").addEventListener("click", function(){
+    if(state.step === 1 && !state.direction) return;
+    if(state.step < 4) show(state.step + 1);
+    else if(state.step === 4) show(5);
+  });
+
+  /* ---------- копирование и Telegram ---------- */
+  function copyText(text){
+    return new Promise(function(resolve){
+      function fallback(){
+        try{
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try{ ok = document.execCommand("copy"); }catch(err){ ok = false; }
+          ta.remove();
+          resolve(ok);
+        }catch(err){ resolve(false); }
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, fallback);
+      } else { fallback(); }
+    });
+  }
+  var statusTimer = null;
+  function setStatus(ok){
+    var msg = ok ? T.copiedOk : T.copiedFail;
+    $("copyStatus").textContent = msg;
+    $("copyStatus").style.color = ok ? "var(--ok)" : "#e4c995";
+    $("sideHint").textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function(){ $("sideHint").textContent = ""; if($("copyStatus")){ /* статус на шаге итога оставляем */ } }, 8000);
+  }
+  function openContact(){
+    if(!state.format){ return; }
+    var text = buildOrderText();
+    try{ window.open(C.contact.telegramUrl, "_blank", "noopener"); }catch(e){}
+    copyText(text).then(setStatus);
+  }
+  $("discuss").addEventListener("click", openContact);
+  $("mDiscuss").addEventListener("click", openContact);
+  $("copyOrder").addEventListener("click", function(){ copyText($("orderText").value).then(setStatus); });
+  $("orderText").addEventListener("focus", function(){ try{ this.select(); }catch(e){} });
+
+  /* ---------- старт ---------- */
+  $("hint1").textContent = T.step1Hint;
+  $("note1").textContent = T.step1Note;
+  $("hint3").textContent = T.step3Hint;
+  $("hint4").textContent = T.step4Hint;
+  $("hint5").textContent = T.step5Hint;
+  $("hint5b").textContent = T.resultHint;
+  $("tgLink").href = C.contact.telegramUrl;
+  show(1, { silent:true });
+})();
+</script>
+</body>
+</html>

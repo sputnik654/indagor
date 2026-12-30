@@ -82,7 +82,7 @@
           {
             "@type": "AggregateOffer",
             "name": "История. Кино",
-            "lowPrice": 44900,
+            "lowPrice": 49900,
             "priceCurrency": "RUB"
           },
           {
@@ -247,6 +247,18 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,40px);line-
 .card p{color:var(--muted);font-size:var(--fs-body);margin:0;line-height:1.7}
 .card a{color:var(--gold2);border-bottom:1px solid rgba(214,173,99,.45)}
 .rec-note{margin:20px 0 0;color:#9c998f;font-size:13.5px;line-height:1.65;max-width:760px}
+/* Кликабельный модуль «Калькулятор кино» */
+.calc-band{padding:48px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.calc-module{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;border:1px solid rgba(214,173,99,.42);background:linear-gradient(120deg,rgba(214,173,99,.14),rgba(255,255,255,.02) 58%);transition:border-color .25s,transform .25s,background .25s}
+.calc-module:hover{border-color:var(--gold);transform:translateY(-2px);background:linear-gradient(120deg,rgba(214,173,99,.22),rgba(255,255,255,.03) 62%)}
+.calc-module:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.calc-body{display:block;max-width:660px}
+.calc-eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.calc-eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+.calc-title{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.25;margin:0 0 8px;color:var(--white)}
+.calc-text{display:block;color:var(--muted);font-size:16px;line-height:1.65;margin:0}
+.calc-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border:1px solid var(--gold);background:linear-gradient(135deg,#f2d99d,#c89b4c);color:#17130b;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:720px){.calc-band{padding:36px 0}.calc-module{flex-direction:column;align-items:flex-start;gap:20px;padding:24px 22px}.calc-go{width:100%}}
 .rec-grid{grid-template-columns:repeat(2,1fr)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .step{border-top:1px solid var(--line);padding-top:20px}
@@ -526,6 +538,16 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
   </div>
   </div>
  </div></section>
+<section class="calc-band"><div class="container">
+ <a class="calc-module" href="/video/" aria-label="Калькулятор кино INDAGOR — рассчитать предварительную стоимость фильма">
+  <span class="calc-body">
+   <span class="calc-eyebrow">Калькулятор кино</span>
+   <span class="calc-title">Прикиньте бюджет фильма до разговора</span>
+   <span class="calc-text">Длительность, сценарий, сложные сцены, персонажи и озвучка — калькулятор складывает всё в одну предварительную сумму за минуту. Без звонков и форм.</span>
+  </span>
+  <span class="calc-go">Рассчитать →</span>
+ </a>
+</div></section>
 <section><div class="container">
   <div class="eyebrow">Замысел</div>
   <h2>Почему это работает</h2>
@@ -597,8 +619,8 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
  <div class="pkg-card">
   <span class="pkg-thumb-soon">скоро</span>
   <div class="pkg-body">
-   <div class="pkg-top"><span class="pkg-name">История. Кино <span class="pkg-soon">скоро</span></span><span class="pkg-money">от 44 900 ₽</span></div>
-   <div class="pkg-desc">Всё из пакета «История» и короткий фильм на 40 секунд (ИИ-видео)</div>
+   <div class="pkg-top"><span class="pkg-name">История. Кино <span class="pkg-soon">скоро</span></span><span class="pkg-money">от 49 900 ₽</span></div>
+   <div class="pkg-desc">Всё из пакета «История» и фильм на 60 секунд (ИИ-видео)</div>
    <div class="pkg-rows"><b>Срок</b><span>по смете</span><b>Оплата</b><span>100% предоплата</span></div>
   </div>
  </div>
@@ -607,7 +629,7 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
   <span class="pkg-thumb-soon">скоро</span>
   <div class="pkg-body">
    <div class="pkg-top"><span class="pkg-name">Летопись <span class="pkg-soon">скоро</span></span><span class="pkg-money">от 59 900 ₽</span></div>
-   <div class="pkg-desc">8–12 экранов, древо 3–4 поколений, фотоархив по десятилетиям, лента времени, аудио и видео</div>
+   <div class="pkg-desc">8–12 экранов, древо 3–4 поколений, фотоархив по десятилетиям, лента времени, аудио и видео. Исходные материалы предоставляет заказчик</div>
    <div class="pkg-rows"><b>Срок</b><span>1–2 недели</span><b>Оплата</b><span>50% при старте, 50% до передачи финальных файлов</span></div>
   </div>
  </div>
@@ -616,7 +638,7 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
   <span class="pkg-thumb-soon">скоро</span>
   <div class="pkg-body">
    <div class="pkg-top"><span class="pkg-name">Летопись. Кино <span class="pkg-soon">скоро</span></span><span class="pkg-money">от 119 900 ₽</span></div>
-   <div class="pkg-desc">Всё из пакета «Летопись» и короткий фильм на 25–35 секунд (ИИ-видео)</div>
+   <div class="pkg-desc">Всё из пакета «Летопись» и фильм до 3 минут (ИИ-видео)</div>
    <div class="pkg-rows"><b>Срок</b><span>по смете</span><b>Оплата</b><span>50% при старте, 50% до передачи финальных файлов</span></div>
   </div>
  </div>
@@ -625,7 +647,7 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
   <span class="pkg-thumb-soon">скоро</span>
   <div class="pkg-body">
    <div class="pkg-top"><span class="pkg-name">Премьера <span class="pkg-soon">скоро</span></span><span class="pkg-money">от 250 000 ₽</span></div>
-   <div class="pkg-desc">Художественный фильм на 5–15 минут и персональный сайт. Состав по смете</div>
+   <div class="pkg-desc">Художественный фильм на 5 минут (от 79 900 ₽) и персональный художественный или документальный сайт — повествование/повесть (180 000 ₽). Состав по смете</div>
    <div class="pkg-rows"><b>Срок</b><span>по смете</span><b>Оплата</b><span>по смете</span></div>
   </div>
  </div>
@@ -640,6 +662,16 @@ img[srcset*="gift-pkg-thumb-kino"]{view-transition-name:demo-kino}
 
 </div><p>Цены указаны информационно и не являются публичной офертой. Условия — в разделе <a href="/offer/">Оферта</a>.</p><p><a href="/blog/chto-podarit-cheloveku-u-kotorogo-vse-est/">Разбираем, что дарить человеку, у которого всё есть →</a></p>
  </div></section>
+<section class="calc-band"><div class="container">
+ <a class="calc-module" href="/video/" aria-label="Калькулятор кино INDAGOR — рассчитать стоимость персонального фильма">
+  <span class="calc-body">
+   <span class="calc-eyebrow">Калькулятор кино</span>
+   <span class="calc-title">Сколько стоит именно ваш фильм?</span>
+   <span class="calc-text">Выберите длительность, сценарий, сложные сцены и озвучку — увидите предварительную стоимость. Видео из фотографий, персональный фильм и рекламный ролик считаются в одном калькуляторе.</span>
+  </span>
+  <span class="calc-go">Открыть калькулятор →</span>
+ </a>
+</div></section>
 <section><div class="container">
   <div class="eyebrow">Передача</div>
   <h2>Что входит в файл</h2>

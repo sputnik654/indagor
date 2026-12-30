@@ -157,3 +157,6 @@ __pycache__/
 
 # Cloudflare Pages (wrangler)
 .wrangler/
+
+# Тесты калькулятора — не публикуются на сайте
+video/tests/

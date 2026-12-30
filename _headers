@@ -30,6 +30,10 @@
 /rss.xml
   Cache-Control: public, max-age=3600
 
+# Конфигурация цен калькулятора: короткий кеш, чтобы правки цен доезжали быстро
+/video/config.js
+  Cache-Control: public, max-age=300
+
 # Статика: файлы меняются только с новым именем, поэтому кеш длинный
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

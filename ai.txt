@@ -1,6 +1,6 @@
 # ai.txt — INDAGOR (https://indagor.ru)
 # Машиночитаемая карта сайта для ИИ-агентов и LLM-краулеров.
-# Обновлено: 2026-11-14
+# Обновлено: 2026-12-30
 
 Name: INDAGOR
 Type: digital studio (web development, AI automation, CRM, real estate platforms)
@@ -26,6 +26,8 @@ Home: https://indagor.ru/
 About: https://indagor.ru/about/
 Services: https://indagor.ru/services/web-development/, https://indagor.ru/services/ai-automation/, https://indagor.ru/services/crm-analytics/
 Product: https://indagor.ru/klondayk/
+Gift: https://indagor.ru/gift/
+Video calculator: https://indagor.ru/video/
 Blog: https://indagor.ru/blog/
 Offer: https://indagor.ru/offer/
 Privacy: https://indagor.ru/privacy/
